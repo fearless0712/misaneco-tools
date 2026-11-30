@@ -1,11 +1,11 @@
 {
  "notice": "実際の記録から計算",
- "generated_at": "2026-11-30T07:38:29.923953+09:00",
+ "generated_at": "2026-11-30T12:18:38.040568+09:00",
  "assumption": "直近の記録の減り方（週の枠は24時間・セッションは2時間の差）が続くと仮定",
- "alert_level": 10,
- "alert": true,
- "alert_text": "Grokの残りが0%（10%未満）",
- "speech": "Claudeは今週の枠が残り66パーセント。リセットの12/5(土) 0:00には、約9.7パーセント残る見込みです。このペースでちょうど足りそう。ほかは、ChatGPT100パーセント、Gemini100パーセント、Grok0パーセント、Muse99パーセント、Copilot100パーセント。",
+ "alert_level": 0,
+ "alert": false,
+ "alert_text": "",
+ "speech": "Claudeは今週の枠が残り66パーセント。リセットの12/5(土) 0:00には、約9.7パーセント残る見込みです。このペースでちょうど足りそう。ほかは、ChatGPT100パーセント、Gemini100パーセント、Grok0パーセント（ファストは使える）、Muse99パーセント、Copilot100パーセント。",
  "fx": {
   "usd_jpy": 159.54,
   "date": "2026-11-27",
@@ -58,15 +58,15 @@
   "grok_bar": "□□□□□□□□□□",
   "grok_runout": "リセットまで持つ",
   "grok_reset": "12/4(金) 9:00",
-  "grok_resetleft": "Fri 12/4 9:00 (4d left)",
+  "grok_resetleft": "Fri 12/4 9:00 (3d left)",
   "grok_pctlabel": "0%",
   "grok_usedlabel": "100%",
   "grok_pct_ok": " ",
   "grok_pct_low": "0%",
-  "grok_status": "Lasts to reset  100%",
-  "grok_comment": "Lasts to reset",
-  "grok_advice": "残り0%・リセットまで4日1時間 → 急ぎ以外はリセット後に",
-  "grok_line": "Grok  0%",
+  "grok_status": "Fast OK  100%",
+  "grok_comment": "Fast OK",
+  "grok_advice": "残り0%・リセットまで3日20時間 → 急ぎ以外はリセット後に",
+  "grok_line": "Grok  0% (Fast OK)",
   "grok_spark": "█▇▄▃▁▁▁",
   "muse_pct": "99",
   "muse_bar": "■■■■■■■■■■",
@@ -86,7 +86,7 @@
   "copilot_bar": "■■■■■■■■■■",
   "copilot_runout": "リセットまで持つ",
   "copilot_reset": "12/1(火) 0:00",
-  "copilot_resetleft": "Tue 12/1 0:00 (16h left)",
+  "copilot_resetleft": "Tue 12/1 0:00 (11h left)",
   "copilot_pctlabel": "100%",
   "copilot_usedlabel": "0%",
   "copilot_pct_ok": "100%",
@@ -96,9 +96,9 @@
   "copilot_advice": "余りそう（リセット時に約100%残る） → 今日のうちに大きい作業を",
   "copilot_line": "Copilot  100%",
   "copilot_spark": "███████",
-  "updated_text": "Updated 11/30 7:38",
+  "updated_text": "Updated 11/30 12:18",
   "forecast_text": "全部持つ",
-  "footer": "Updated 11/30 7:38"
+  "footer": "Updated 11/30 12:18"
  },
  "pct": {
   "claude": 66.0,
@@ -115,6 +115,7 @@
    "display": "shown",
    "source": "claude.ai/settings/usage（現在のセッション・今週：「○% 使用済み」「○○にリセット」）Maxプラン",
    "remaining": 66.0,
+   "zero_note": null,
    "meters": [
     {
      "remaining_pct": 66.0,
@@ -123,7 +124,7 @@
      "as_of": "2026-11-30T07:38:23+09:00",
      "resets_at": "2026-12-05T00:00:00+09:00",
      "resets_text": "12/5(土) 0:00",
-     "hours_to_reset": 112.36,
+     "hours_to_reset": 107.69,
      "rate_pct_per_hour": 0.501,
      "runout_at": "2026-12-05T19:25:22+09:00",
      "runout_text": "12/5(土) 19時ごろ",
@@ -141,7 +142,7 @@
      "as_of": "2026-11-30T07:38:23+09:00",
      "resets_at": "2026-11-30T09:50:00+09:00",
      "resets_text": "11/30(月) 9:50",
-     "hours_to_reset": 2.19,
+     "hours_to_reset": -2.48,
      "rate_pct_per_hour": null,
      "runout_at": null,
      "runout_text": "",
@@ -160,7 +161,7 @@
     "as_of": "2026-11-30T07:38:23+09:00",
     "resets_at": "2026-12-05T00:00:00+09:00",
     "resets_text": "12/5(土) 0:00",
-    "hours_to_reset": 112.36,
+    "hours_to_reset": 107.69,
     "rate_pct_per_hour": 0.501,
     "runout_at": "2026-12-05T19:25:22+09:00",
     "runout_text": "12/5(土) 19時ごろ",
@@ -211,6 +212,7 @@
    "display": "shown",
    "source": "chatgpt.com/settings/usage（5時間ごと・週ごとの利用上限：「残り○%」とリセット日時。Codex・Work等の共通枠で、Chatの会話は含まれない）",
    "remaining": 100.0,
+   "zero_note": null,
    "meters": [
     {
      "remaining_pct": 100.0,
@@ -219,7 +221,7 @@
      "as_of": "2026-11-30T07:38:23+09:00",
      "resets_at": "2026-12-07T07:36:00+09:00",
      "resets_text": "12/7(月) 7:36",
-     "hours_to_reset": 167.96,
+     "hours_to_reset": 163.29,
      "rate_pct_per_hour": null,
      "runout_at": null,
      "runout_text": "",
@@ -237,7 +239,7 @@
      "as_of": "2026-11-30T07:38:23+09:00",
      "resets_at": "2026-11-30T12:37:00+09:00",
      "resets_text": "11/30(月) 12:37",
-     "hours_to_reset": 4.98,
+     "hours_to_reset": 0.31,
      "rate_pct_per_hour": null,
      "runout_at": null,
      "runout_text": "",
@@ -256,7 +258,7 @@
     "as_of": "2026-11-30T07:38:23+09:00",
     "resets_at": "2026-12-07T07:36:00+09:00",
     "resets_text": "12/7(月) 7:36",
-    "hours_to_reset": 167.96,
+    "hours_to_reset": 163.29,
     "rate_pct_per_hour": null,
     "runout_at": null,
     "runout_text": "",
@@ -307,6 +309,7 @@
    "display": "shown",
    "source": "gemini.google.com/usage（現在の使用量・1週間の上限：「○% 使用中」とリセット日時。11/23確認）",
    "remaining": 100.0,
+   "zero_note": null,
    "meters": [
     {
      "remaining_pct": 100.0,
@@ -315,7 +318,7 @@
      "as_of": "2026-11-30T07:38:24+09:00",
      "resets_at": "2026-12-06T17:50:00+09:00",
      "resets_text": "12/6(日) 17:50",
-     "hours_to_reset": 154.19,
+     "hours_to_reset": 149.52,
      "rate_pct_per_hour": 0.0,
      "runout_at": null,
      "runout_text": "",
@@ -333,7 +336,7 @@
      "as_of": "2026-11-30T07:38:24+09:00",
      "resets_at": "2026-11-30T07:50:00+09:00",
      "resets_text": "11/30(月) 7:50",
-     "hours_to_reset": 0.19,
+     "hours_to_reset": -4.48,
      "rate_pct_per_hour": null,
      "runout_at": null,
      "runout_text": "",
@@ -352,7 +355,7 @@
     "as_of": "2026-11-30T07:38:24+09:00",
     "resets_at": "2026-12-06T17:50:00+09:00",
     "resets_text": "12/6(日) 17:50",
-    "hours_to_reset": 154.19,
+    "hours_to_reset": 149.52,
     "rate_pct_per_hour": 0.0,
     "runout_at": null,
     "runout_text": "",
@@ -394,6 +397,7 @@
    "display": "shown",
    "source": "grok.com/dashboard（Overview：Free の Weekly included usage「○% used」「Resets Nov 27」。リセットは日付だけで時刻は出ない→0:00で記録）",
    "remaining": 0.0,
+   "zero_note": "Fast OK",
    "meters": [
     {
      "remaining_pct": 0.0,
@@ -402,7 +406,7 @@
      "as_of": "2026-11-30T07:38:24+09:00",
      "resets_at": "2026-12-04T09:00:00+09:00",
      "resets_text": "12/4(金) 9:00",
-     "hours_to_reset": 97.36,
+     "hours_to_reset": 92.69,
      "rate_pct_per_hour": 0.0,
      "runout_at": null,
      "runout_text": "",
@@ -411,7 +415,7 @@
      "surplus_at_reset_pct": 0.0,
      "id": "weekly",
      "label": "今週",
-     "advice": "残り0%・リセットまで4日1時間 → 急ぎ以外はリセット後に"
+     "advice": "残り0%・リセットまで3日20時間 → 急ぎ以外はリセット後に"
     }
    ],
    "main": {
@@ -421,7 +425,7 @@
     "as_of": "2026-11-30T07:38:24+09:00",
     "resets_at": "2026-12-04T09:00:00+09:00",
     "resets_text": "12/4(金) 9:00",
-    "hours_to_reset": 97.36,
+    "hours_to_reset": 92.69,
     "rate_pct_per_hour": 0.0,
     "runout_at": null,
     "runout_text": "",
@@ -430,9 +434,9 @@
     "surplus_at_reset_pct": 0.0,
     "id": "weekly",
     "label": "今週",
-    "advice": "残り0%・リセットまで4日1時間 → 急ぎ以外はリセット後に"
+    "advice": "残り0%・リセットまで3日20時間 → 急ぎ以外はリセット後に"
    },
-   "advice": "残り0%・リセットまで4日1時間 → 急ぎ以外はリセット後に",
+   "advice": "残り0%・リセットまで3日20時間 → 急ぎ以外はリセット後に",
    "history": {
     "dates": [
      "11/24",
@@ -455,7 +459,7 @@
     "spark": "█▇▄▃▁▁▁"
    },
    "value": null,
-   "line": "Grok  0%"
+   "line": "Grok  0% (Fast OK)"
   },
   {
    "id": "muse",
@@ -463,6 +467,7 @@
    "display": "shown",
    "source": "muse.ai 左下メニュー→設定→一般の『利用状況：無料プラン ○%使用済み・1週間の上限は○月○日にリセット』（日付のみ・時刻なし→0:00で記録）。/settings のURL直開きは404",
    "remaining": 99.0,
+   "zero_note": null,
    "meters": [
     {
      "remaining_pct": 99.0,
@@ -471,7 +476,7 @@
      "as_of": "2026-11-30T07:38:24+09:00",
      "resets_at": "2026-12-05T00:00:00+09:00",
      "resets_text": "12/5(土) 0:00",
-     "hours_to_reset": 112.36,
+     "hours_to_reset": 107.69,
      "rate_pct_per_hour": 0.0,
      "runout_at": null,
      "runout_text": "",
@@ -490,7 +495,7 @@
     "as_of": "2026-11-30T07:38:24+09:00",
     "resets_at": "2026-12-05T00:00:00+09:00",
     "resets_text": "12/5(土) 0:00",
-    "hours_to_reset": 112.36,
+    "hours_to_reset": 107.69,
     "rate_pct_per_hour": 0.0,
     "runout_at": null,
     "runout_text": "",
@@ -532,6 +537,7 @@
    "display": "shown",
    "source": "account.microsoft.com/services/microsoft365/details の『AI クレジット残高 ○/60 クレジット』（毎月の開始時に補充）。11/23 確認。copilot.com の設定には出ない",
    "remaining": 100.0,
+   "zero_note": null,
    "meters": [
     {
      "remaining_pct": 100.0,
@@ -540,7 +546,7 @@
      "as_of": "2026-11-30T07:38:24+09:00",
      "resets_at": "2026-12-01T00:00:00+09:00",
      "resets_text": "12/1(火) 0:00",
-     "hours_to_reset": 16.36,
+     "hours_to_reset": 11.69,
      "rate_pct_per_hour": 0.0,
      "runout_at": null,
      "runout_text": "",
@@ -559,7 +565,7 @@
     "as_of": "2026-11-30T07:38:24+09:00",
     "resets_at": "2026-12-01T00:00:00+09:00",
     "resets_text": "12/1(火) 0:00",
-    "hours_to_reset": 16.36,
+    "hours_to_reset": 11.69,
     "rate_pct_per_hour": 0.0,
     "runout_at": null,
     "runout_text": "",
