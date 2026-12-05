@@ -1,5 +1,5 @@
 /* テスト用：ポートフォリオ表示（?pf=1、assets/pf.js）の確認を、各スタジオの test.js から呼ぶ。
-   ・小さなDOM（このサイトのHTMLが読める程度）を作り、pf.js の apply() を本物の index.html にかけて結果を見る
+   ・簡易DOM（このサイトのHTMLが読める程度）を作り、pf.js の apply() を本物の index.html にかけて結果を見る
    ・?pf=1 なしのときは pf.js が何もしないこと（start が false を返し、DOM・HTMLを変えない）
    画面での確認（ピクセル比較・リンクをたどる）は studio/pf.e2e.mjs。 */
 'use strict';
@@ -62,7 +62,7 @@ function check(eq, dir, want) {
   eq(new RegExp('<script src="' + rel.replace(/\./g, '\\.') + '\\?v=\\d+"></script>\\n').test(head), true, 'pf: pf.js を <head> で同期で読む（defer・async なし、?v= つき）');
   eq(head.indexOf('assets/pf.js') > head.indexOf('assets/ga.js'), true, 'pf: pf.js は GA の行のあと（GAのテストの形を崩さない）');
 
-  // pf.js の小さな部品
+  // pf.js の部品
   eq([PF.isPf('?pf=1'), PF.isPf('?a=1&pf=1'), PF.isPf('?pf=1#x'), PF.isPf(''), PF.isPf('?pf=0'), PF.isPf('?pf=10'), PF.isPf('?xpf=1')], [true, true, true, false, false, false, false], 'pf: ?pf=1 のときだけ');
   var B = 'https://tools.equaglobal.com/studio/kensetsu/?pf=1';
   eq([PF.pfHref('/studio/', B), PF.pfHref('../fudosan/', B), PF.pfHref('/studio/keiri/?today=2026-10-22', B), PF.pfHref('/studio/kuruma/?pf=1', B)],

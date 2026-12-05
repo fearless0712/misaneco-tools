@@ -8,7 +8,7 @@
   var DX = window.DX, D = DX.DATA, CFG = window.DX_CONFIG || {};
   var KEY = 'dx-diag-v1', KEY_DONE = 'dx-plan-done-v1', KEY_SENT = 'dx-sent-v1';
 
-  /* ---------- 小さな道具 ---------- */
+  /* ---------- 道具 ---------- */
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
