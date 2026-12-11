@@ -27,7 +27,7 @@ eq(/架空/.test(html), true, '画面は架空の見本と明記');
 eq(/Eternal Philosophy（EQUA）/.test(html) && /MisaNeco Works/.test(html), true, '運営表記');
 
 // 価格（BOOTH 9042496 の公開価格と同じ。ig/test.js の期待値とも同じ）
-eq((html.match(/data-price="(\d+)">([^<]+)</) || []).slice(1), ['9800', '¥9,800'], '製品版の価格 ¥9,800');
+eq(/data-price=|製品版|買い切り|BOOTH/.test(html), false, '2026-12-12 販売終了：製品版・価格の表記なし');
 eq(/¥\d/.test(html.replace(/data-price="9800">¥9,800/, '')), false, 'ほかに価格の表記なし');
 
 // ダウンロード：同じサイトの zip に直接リンク、UTF-8名のzip、中身は約0.9MB
@@ -51,7 +51,7 @@ for (const h of hrefs) {
     eq(fs.existsSync(h.endsWith('/') ? path.join(p, 'index.html') : p), true, 'リンク先が存在：' + h);
   }
 }
-eq(html.includes('href="/ig/#studio"'), true, '製品版へは /ig/#studio 経由');
+eq(html.includes('href="/ig/#studio"'), false, '2026-12-12 製品版への導線なし');
 eq(/booth\.pm|BOOTH/.test(html), false, 'BOOTHの名前・URLは直接書かない');
 eq((html.match(/<img [^>]*alt="[^"]+"/g) || []).length, 3, 'スクショ3枚（alt付き）');
 // 11/6 公式LINEで「無料の見本」を頼む案内（上の方に1つ）・製品版への入口を上にも
@@ -60,7 +60,7 @@ eq(!!la && html.indexOf('class="line-ask"') > html.indexOf('id="download"') && h
 eq(/<a class="line-ask-btn" href="https:\/\/line\.me\/R\/ti\/p\/@736dykzx" target="_blank" rel="noopener" data-cta="free_kensetsu_line">LINEで相談する<\/a>/.test(la), true, 'LINEのボタン（短い文・計測の印）');
 eq(/困っていることを一言LINEで/.test(la) && /ツールづくりのご相談/.test(la) && !/48時間/.test(la), true, 'LINEの案内の説明');
 eq((html.match(/line\.me/g) || []).length, 1, 'LINEの案内は1つ');
-eq(/<a href="\/ig\/#kensetsu" data-cta="free_pro_top">製品版について →<\/a>/.test(html) && html.indexOf('free_pro_top') < html.indexOf('id="h-what"'), true, '製品版への入口がダウンロードボタンのすぐ下にもある');
+eq(html.includes('free_pro_top'), false, '2026-12-12 製品版への入口なし');
 eq(/<a class="dl" id="download" href="kensetsu-studio-free-v1\.0\.1\.zip"/.test(html), true, 'zip は同じサイトの相対パス（ga.js の free_download で数える）');
 
 // ===== スマホで来た人への案内（mobile.js） =====

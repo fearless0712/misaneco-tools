@@ -16,7 +16,7 @@ var COUNTRIES = D.COUNTRIES.map(function (c) { return c.id; });
 var tids = {}, mids = {};
 D.TASKS.forEach(function (t) {
   ok(!tids[t.id], 'task id unique ' + t.id); tids[t.id] = 1;
-  ok(t.m.length >= 2, t.id + ' has >=2 methods');
+  ok(t.m.length >= 1, t.id + ' has >=1 method'); /* 2026-12-12: some tasks lost their (discontinued) tool option */
   ok(['High', 'Medium', 'Low'].indexOf(t.ease) >= 0, t.id + ' ease');
   ok(L.FREQ[t.freq] && t.min > 0, t.id + ' default freq/min');
   ok(t.kw.length >= 3, t.id + ' keywords');
@@ -140,9 +140,10 @@ Object.keys(D.BUNDLES).forEach(function (k) { var b = D.BUNDLES[k], id = /\/l\/(
 ok(fs.existsSync(path.join(SITE, D.FREE_TOOLS.FileFlowLite.page)), 'free tool page exists');
 ['psychedelic', 'wallpaper', 'vj loop', 'mklxmn', 'hrmyr', 'rhqohp'].forEach(function (w) { ok(allText.toLowerCase().indexOf(w) < 0, 'excluded product absent: ' + w); });
 var two = L.diagnose({ country: 'US', industry: 'office', tasks: [{ id: 'clientlist' }, { id: 'reports' }], env: { budget: 'low' } });
-eq(two.products.bundles.length, 1, 'toolkit bundle shown with 2 members');
+eq(two.products.bundles.length, 0, 'no bundles (removed from sale 2026-12-12)');
 var zero = L.diagnose({ country: 'US', industry: 'office', tasks: [{ id: 'clientlist' }], env: { budget: '0' } });
-ok(zero.products.list.length === 1 && zero.items[0].rec.type !== 'tool', 'budget 0: listed, not recommended');
+ok(zero.products.list.length === 0 && zero.items[0].rec.type !== 'tool', 'budget 0: discontinued tools not listed');
+ok(Object.keys(D.PRODUCTS).join() === 'RentalTracker', 'only RentalTracker is listed (2026-12-12)');
 
 /* 9. Sources */
 D.SOURCES.forEach(function (s) { ok(/^https:\/\//.test(s.source_url), s.id + ' source_url'); eq(s.checked, '2026-10-19', s.id + ' checked'); ok(s.claim && s.title, s.id + ' claim/title'); });

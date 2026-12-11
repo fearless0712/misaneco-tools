@@ -141,40 +141,15 @@ D.TASKS.forEach(function (t) {
   });
 });
 
-/* 7. 自社ツールのリンク・価格・BOOTH URL が site/index.html と一致 */
-var idx = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-var cards = idx.split('<div class="card">');
-Object.keys(D.PRODUCTS).forEach(function (k) {
-  var p = D.PRODUCTS[k];
-  if (p.bundleOnly) { ok(D.BUNDLES[p.bundleOnly] && D.BUNDLES[p.bundleOnly].members.indexOf(k) >= 0, k + ' listed in bundle members'); return; }
-  ok(fs.existsSync(path.join(SITE, p.page)), k + ' demo page exists ../' + p.page);
-  var card = cards.filter(function (c) { return c.indexOf('href="' + p.page + '"') >= 0; })[0];
-  ok(!!card, k + ' found in index.html');
-  if (!card) return;
-  var m = /<span class="price">([^<]+)<\/span>/.exec(card);
-  eq(m && m[1], p.price, k + ' price matches index.html');
-  ok(card.indexOf('href="' + p.booth + '"') >= 0, k + ' BOOTH url matches index.html');
-});
-Object.keys(D.BUNDLES).forEach(function (k) {
-  var b = D.BUNDLES[k];
-  var blk = idx.split('<div class="free">').filter(function (c) { return c.indexOf(b.booth) >= 0; })[0];
-  ok(!!blk, k + ' bundle found in index.html');
-  if (blk) { ok(blk.indexOf(b.price) >= 0, k + ' bundle price matches'); ok(blk.indexOf(b.note.replace('（買い切り）', '').split(' → ')[0]) >= 0, k + ' bundle 単品合計 matches'); }
-});
-/* 内部リンクは site 直下の存在するファイル */
-var used = {};
-D.TASKS.forEach(function (t) { t.m.forEach(function (m) { if (m.type === 'tool') used[m.product] = 1; }); });
-Object.keys(used).forEach(function (k) { var p = D.PRODUCTS[k]; if (!p.bundleOnly) ok(fs.existsSync(path.join(SITE, p.page)), 'linked tool file exists: ' + p.page); });
+/* 7. 2026-12-12 MisaNeco Works のツールは販売終了：診断に商品・価格・BOOTHのリンクを出さない */
+eq(Object.keys(D.PRODUCTS).length, 0, 'no products (sales ended 2026-12-12)');
+eq(Object.keys(D.BUNDLES).length, 0, 'no bundles (sales ended 2026-12-12)');
+ok(!D.TASKS.some(function (t) { return t.m.some(function (m) { return m.type === 'tool'; }); }), 'no tool methods in tasks');
+ok(!/booth\.pm/.test(fs.readFileSync(path.join(ROOT, 'js/data.js'), 'utf8')), 'no BOOTH links in data.js');
 ok(fs.existsSync(path.join(SITE, 'blog')), '../blog/ exists');
-/* バンドル表示は2本以上のときだけ */
-var one = L.diagnose({ industry: 'realestate', tasks: [{ id: 'flyer' }], env: { budget: '3000' } });
-eq(one.products.bundles.filter(function (b) { return b.id === 're8'; }).length, 0, 'bundle hidden with 1 match');
 var two = L.diagnose({ industry: 'realestate', tasks: [{ id: 'flyer' }, { id: 'chosa' }], env: { budget: '3000' } });
-eq(two.products.bundles.filter(function (b) { return b.id === 're8'; }).length, 1, 'bundle shown with 2 matches');
-eq(two.products.totalText, '¥5,960', 'product total');
-/* 予算0円でもツールは一覧に出す（おすすめにはしない） */
-var zero = L.diagnose({ industry: 'office', tasks: [{ id: 'invoice' }], env: { budget: '0' } });
-ok(zero.products.list.length === 1 && zero.items[0].rec.type !== 'tool', 'budget 0: listed but not recommended');
+eq(two.products.list.length, 0, 'no products listed in diagnosis');
+eq(two.products.bundles.length, 0, 'no bundles listed in diagnosis');
 
 /* 8. 出典 */
 D.SOURCES.forEach(function (s) {
@@ -384,7 +359,7 @@ var pA = ADSX.placements(dA, ADSJ);
 eq(recSnap(), before, 'recommendations unchanged with ads loaded');
 eq(JSON.stringify(dA.items.map(function (i) { return [i.task.id, i.rec.id, i.score]; })), dSnap, 'placements do not modify the diagnosis');
 ok(pA.count <= 2, 'max 2 ad boxes on results');
-eq(pA.afterTask.invoice, 'accounting', 'invoice → MF会計');
+ok(Object.keys(pA.afterTask).some(function (k) { return pA.afterTask[k] === 'accounting'; }), 'accounting task → MF会計');
 ok(!pA.afterTask.hankyo, 'no ad on unrelated task');
 ok(pA.plan === 'accounting', 'one ad in plan');
 var dF = L.diagnose({ industry: 'freelance', tasks: [{ id: 'free-expense' }, { id: 'biz-bill' }, { id: 'prj-project' }], env: ENV1 });

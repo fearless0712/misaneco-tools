@@ -57,7 +57,7 @@ a.row{scroll-margin-top:12px}
 .card .price{font-size:26px;font-weight:800;margin:0 0 8px;font-variant-numeric:tabular-nums}
 .card .price small{font-size:13px;font-weight:400;color:var(--dim);margin-left:6px}
 .card p.what{margin:0 0 14px;color:var(--dim);font-size:14px}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns{display:grid;grid-template-columns:1fr;gap:8px}
 .btn{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;text-decoration:none;border-radius:10px;padding:10px 8px;min-height:48px;font-size:15px;line-height:1.35}
 .btn.buy{background:var(--c);color:var(--accInk)}
 .btn.free{margin-top:8px;background:transparent;color:var(--c);border:1px dashed var(--c)}
@@ -95,57 +95,47 @@ footer{margin-top:40px;font-size:13px;color:var(--dim)}footer a{color:var(--dim)
 <a class="btn hero-go" href="/riekiritsu/" data-cta="ig_riekiritsu" data-ig="hero_riekiritsu">利益率を計算する（無料）</a>
 <p class="more">式のくわしい説明は <a href="/blog/riekiritsu-uwanoseritsu-chigai/" data-ig="hero_blog">利益率と上乗せ率のちがい</a> ／ 現場の数量なら <a href="/suryo/" data-cta="ig_suryo" data-ig="hero_suryo">数量の計算</a></p>
 </section>
-<h2 id="studio">業種別スタジオ（アプリ版）</h2>
-<ul class="chips"><li>買い切り</li><li>ネット不要</li><li>データは手元のパソコンだけ</li></ul>
-<p class="sub">リールで動いていた画面と同じ仕組み・同じ計算のアプリです。zipを開いて、パソコンのブラウザで使います。</p>
+<h2 id="studio">業種別スタジオ（無料の見本）</h2>
+<ul class="chips"><li>無料</li><li>登録なし</li><li>データはブラウザの中だけ</li></ul>
+<p class="sub">リールで動いていた画面の見本です。架空のデータで、ブラウザでそのまま触れます。</p>
 <aside class="mobile-note" id="mobileNote" hidden aria-label="スマホでご覧の方へ"><button type="button" class="mn-btn" id="sendToSelf" data-ig="send_to_self" data-share-title="業種別スタジオの案内（パソコン用）">パソコンで開くために、このページを自分に送る</button><p class="mn-msg" id="mobileMsg" role="status" aria-live="polite"></p></aside>
 <div class="grid">
 <section class="card" id="kensetsu" style="--c:#ff9a3c">
 <img src="assets/kensetsu.jpg" width="600" height="600" alt="建設スタジオの画面（数字は架空の見本）">
 <div class="body">
 <h3>建設スタジオ</h3>
-<p class="price" data-price="9800">¥9,800<small>買い切り</small></p>
 <p class="what">見積 → 工程表 → 日報・出面 → 請求 → 入金を、ひとつの画面で。<br>日報を入れると、現場ごとの原価と粗利が自動で出ます。</p>
-<div class="btns"><a class="btn try" href="/studio/kensetsu/" data-ig="kensetsu_sample">無料の見本を触る</a><a class="btn buy" href="https://excel-temple.booth.pm/items/9042496" data-ig="kensetsu_booth">BOOTHで見る（¥9,800）</a></div>
+<div class="btns"><a class="btn try" href="/studio/kensetsu/" data-ig="kensetsu_sample">無料の見本を触る</a></div>
 <a class="btn free" href="/studio/kensetsu/free/" data-ig="kensetsu_free">無料版をダウンロード（見積書・工程表）</a>
-<p class="sp">スマホで買って、あとでパソコンでダウンロードできます</p>
 </div>
 </section>
 <section class="card" id="kuruma" style="--c:#ff5d73">
 <img src="assets/kuruma.jpg" width="600" height="600" alt="車屋・バイク屋スタジオの画面（数字は架空の見本）">
 <div class="body">
 <h3>車屋・バイク屋スタジオ</h3>
-<p class="price" data-price="7800">¥7,800<small>買い切り</small></p>
 <p class="what">車検の案内 → ピット予約 → 整備見積 → 請求 → 入金を、ひとつの画面で。<br>部品の在庫と、中古車1台ごとの粗利も見られます。</p>
-<div class="btns"><a class="btn try" href="/studio/kuruma/" data-ig="kuruma_sample">無料の見本を触る</a><a class="btn buy" href="https://excel-temple.booth.pm/items/9042525" data-ig="kuruma_booth">BOOTHで見る（¥7,800）</a></div>
-<p class="sp">スマホで買って、あとでパソコンでダウンロードできます</p>
+<div class="btns"><a class="btn try" href="/studio/kuruma/" data-ig="kuruma_sample">無料の見本を触る</a></div>
 </div>
 </section>
 <section class="card" id="keiri" style="--c:#5fd3b0">
 <img src="assets/keiri.jpg" width="600" height="600" alt="経理・事務スタジオの画面（数字は架空の見本）">
 <div class="body">
 <h3>経理・事務スタジオ</h3>
-<p class="price" data-price="6800">¥6,800<small>買い切り</small></p>
 <p class="what">明細の取り込みと仕訳 → 請求書 → 入金の照合 → 勤怠 → 月次まとめ。<br>毎月の事務を、ひとつの画面で進められます。</p>
-<div class="btns"><a class="btn try" href="/studio/keiri/" data-ig="keiri_sample">無料の見本を触る</a><a class="btn buy" href="https://excel-temple.booth.pm/items/9042539" data-ig="keiri_booth">BOOTHで見る（¥6,800）</a></div>
-<p class="sp">スマホで買って、あとでパソコンでダウンロードできます</p>
+<div class="btns"><a class="btn try" href="/studio/keiri/" data-ig="keiri_sample">無料の見本を触る</a></div>
 </div>
 </section>
 <section class="card" id="fudosan" style="--c:#a78bfa">
 <img src="assets/fudosan.jpg" width="600" height="600" alt="不動産スタジオの画面（数字は架空の見本）">
 <div class="body">
 <h3>不動産スタジオ</h3>
-<p class="price" data-price="9800">¥9,800<small>買い切り</small></p>
 <p class="what">反響・追客 → 物件調査 → 媒介の期限 → 契約書の下書き → 賃貸の更新を、ひとつの画面で。<br>レインズ登録・業務報告・満了日の期限を、カレンダーで管理します。</p>
-<div class="btns"><a class="btn try" href="/studio/fudosan/" data-ig="fudosan_sample">無料の見本を触る</a><a class="btn buy" href="https://excel-temple.booth.pm/items/9061394" data-ig="fudosan_booth">BOOTHで見る（¥9,800）</a></div>
-<p class="sp">スマホで買って、あとでパソコンでダウンロードできます</p>
+<div class="btns"><a class="btn try" href="/studio/fudosan/" data-ig="fudosan_sample">無料の見本を触る</a></div>
 </div>
 </section>
 </div>
-<p class="env">推奨環境：パソコンの Google Chrome。アプリ版はパソコンで使う商品です。</p>
+<p class="env">推奨環境：パソコンの Google Chrome。画面の数字はすべて架空の見本です。</p>
 
-<h2 id="excel">Excel版のほうが合う人へ</h2>
-<a class="row" href="/erabikata/" data-ig="excel_erabikata"><b>業種別の選び方（Excel版のセット・単品）</b><span>表を自分で直しながら使いたい人向け。建設・車屋・経理のセットと単品を、困りごとから選べます。</span></a>
 
 <section class="card" id="line" style="--c:#06c755;margin:22px 0 0">
 <div class="body">
@@ -163,7 +153,7 @@ footer{margin-top:40px;font-size:13px;color:var(--dim)}footer a{color:var(--dim)
 <aside class="pr-box" aria-label="広告・PR"><span class="pr-tag">PR</span>売上と仕入れ・経費を帳簿につけていくなら、会計ソフトで月ごとの数字をまとめる方法もあります。<br><a href="https://px.a8.net/svt/ejp?a8mat=4BEK9L+5CX82+4JGQ+60WN6" target="_blank" rel="nofollow sponsored noopener" data-ig="pr_mf_kaikei">会計自動化ソフトを今すぐ体験 マネーフォワード クラウド会計</a><br><small>このリンクは広告（アフィリエイトリンク）です。</small></aside>
 
 <footer>
-<p>価格はBOOTHの商品ページで2026年11月25日に確かめたものです。購入の前に、BOOTHの商品ページで最新の内容と価格をご確認ください。画面の数字はすべて架空の見本です。ツールは公開前に動作をテストしています。</p>
+<p>画面の数字はすべて架空の見本です。ツールは公開前に動作をテストしています。</p>
 <p class="brand"><a href="/" data-ig="footer_home">MisaNeco Works ツール集</a> ／ 運営：Eternal Philosophy（EQUA）</p>
 </footer>
 </main>

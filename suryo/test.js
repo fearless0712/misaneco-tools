@@ -166,7 +166,7 @@ const vis = html.replace(/<script[\s\S]*?<\/script>/g, '');
 eq(/\bAI\b|ＡＩ|人工知能|AIで|AIを/.test(vis + js), false, 'AIの文言がない');
 eq(/未確認|確認していません|確かめていません/.test(vis), false, '未確認の文言がない');
 eq(/BOOTH|booth\.pm|[0-9,]+円|¥/.test(vis.replace(/<aside class="booth-next"[\s\S]*?<\/aside>/, '').replace(/<aside class="next-cta nc-pack"[\s\S]*?<\/aside>/g, '').replace(/<p class="juta-note">[\s\S]*?<\/p>/, '')), false, '価格・BOOTHの名前がない（BOOTHへの案内ブロック・塗料タブの見積Excelの案内・受託の1行以外）');
-eq((vis.match(/<aside class="booth-next"/g) || []).length, 1, 'BOOTHへの案内ブロックは1つ');
+eq((vis.match(/<aside class="booth-next"/g) || []).length, 0, '2026-12-12 BOOTHへの案内ブロックなし');
 eq(/https?:\/\/(?!tools\.equaglobal\.com|schema\.org|www\.googletagmanager\.com|line\.me\/R\/ti\/p\/@736dykzx|excel-temple\.booth\.pm\/items\/[0-9]+\?utm_source=tools)/.test(html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '')), false, '外部URLなし');
 const ga = require(path.join(__dirname, '..', 'assets', 'ga-test-helper.js')).stripGA(html);
 eq(ga.problems, [], 'GAは決まった形だけ');
@@ -180,7 +180,7 @@ eq((ga.html.match(/<script[^>]*src="([^"]+)"/g) || []).every(s => !/https?:/.tes
 // 11/6 計算のあとの案内（見本へ・公式LINEで無料の見本）：計算カードのすぐ下と、ページの下の2か所
 const ncs = vis.match(/<aside class="next-cta"[^>]*>[\s\S]*?<\/aside>/g) || [];
 eq(ncs.length, 2, '案内は2か所');
-eq(html.indexOf('class="next-cta"') > html.lastIndexOf('</section>', html.indexOf('<aside class="booth-next"')) && html.indexOf('class="next-cta"') < html.indexOf('<aside class="booth-next"'), true, '1つ目は計算カードのすぐ下');
+eq(html.indexOf('class="next-cta"') < html.indexOf('id="kotsu"'), true, '1つ目は計算カードの下（コツより上）');
 eq(html.lastIndexOf('class="next-cta"') < html.indexOf('<aside class="line-box"') && html.lastIndexOf('class="next-cta"') > html.indexOf('id="kotsu"'), true, '2つ目はページの下');
 ncs.forEach((b, i) => {
   const w = i ? 'bottom' : 'result';
@@ -191,25 +191,17 @@ ncs.forEach((b, i) => {
 });
 eq(html.includes('<link rel="stylesheet" href="../assets/next-cta.css?v=') && fs.existsSync(path.join(__dirname, '../assets/next-cta.css')), true, '案内のCSS');
 // 11/17 数量計算パックは非公開にしたので、各タブの案内を外した。塗料タブだけ、外壁塗装の見積 Excel（9086745・¥980）を案内
-const TOSOU = 'https://excel-temple.booth.pm/items/9086745?utm_source=tools&amp;utm_medium=referral&amp;utm_campaign=suryo_toryo';
 const gaSrc = fs.readFileSync(path.join(__dirname, '../assets/ga.js'), 'utf8');
 eq(/suryo_pack_|数量計算パック/.test(html), false, '数量計算パック（非公開）は残っていない');
 NAMES.forEach(n => {
   const s = sec(n), packs = s.match(/<aside class="next-cta nc-pack"[^>]*>[\s\S]*?<\/aside>/g) || [];
-  eq(packs.length, n === 'toryo' ? 1 : 0, '購入の案内は塗料タブだけ ' + n);
+  eq(packs.length, 0, '2026-12-12 購入の案内なし ' + n);
 });
-{
-  const s = sec('toryo'), b = (s.match(/<aside class="next-cta nc-pack"[^>]*>[\s\S]*?<\/aside>/) || [''])[0];
-  eq(s.includes('<div class="xl" id="toryo-xl"></div></div>\n<aside class="next-cta nc-pack"'), true, '計算結果のすぐ下 toryo');
-  eq(s.indexOf('nc-pack') < s.indexOf('<div class="next">'), true, 'ほかの案内より上 toryo');
-  eq(b.includes('<a class="nc-btn nc-studio" href="' + TOSOU + '" target="_blank" rel="noopener" data-cta="suryo_tosou_toryo">外壁塗装の見積 Excel を見る ¥980</a>'), true, 'ボタン・リンク先・価格・data-cta toryo');
-  eq(/AI|今だけ|限定|最安|絶対/.test(b.replace(/<[^>]+>/g, '')), false, '売り込み・AIの語なし toryo');
-}
+eq(/booth\.pm/.test(html), false, '2026-12-12 BOOTHへのリンクなし');
 // 11/7 購入案内の近くに、スマホで買えることの1行（全タブ）。全画面広告はこのページだけ止める（ページ下の広告は残す）
-eq((html.match(/<\/small><small>スマホで買って、あとでパソコンでダウンロードできます<\/small><\/div><\/aside>/g) || []).length, 1, 'スマホで買える1行は購入の案内（塗料タブ）に1つ');
+eq(/スマホで買って/.test(html), false, '2026-12-12 購入の1行なし');
 eq(/<script src="\.\.\/assets\/ads-inter\.js\?v=\d+" data-pool="accounting" data-inter="0" defer><\/script>/.test(html), true, '全画面広告なし（data-inter="0"）・ページ下の広告はあり（data-page-ad なし）');
 eq(/\\\.booth\\\.pm\$\/\.test\(host\)/.test(gaSrc) && gaSrc.includes("'select_item'") && gaSrc.includes("getAttribute('data-cta')"), true, 'ga.js が booth のリンクを data-cta つきで数える');
-eq(new URL(TOSOU.replace(/&amp;/g, '&')).hostname, 'excel-temple.booth.pm', 'リンク先のホスト');
 const title = /<title>([^<]*)<\/title>/.exec(html)[1];
 eq(['塗料', '配管', '残土', 'クロス', 'タイル', '生コン', '足場'].every(w => title.includes(w)), true, 'titleに7種類');
 eq(/<h1>建設の数量計算（塗料・配管・残土・クロス・タイル・生コン・足場）<\/h1>/.test(html), true, 'h1');

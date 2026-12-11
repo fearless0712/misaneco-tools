@@ -46,34 +46,11 @@
 
   /* ---------- MisaNeco Works のツール（site/index.html と体験版ページで確認） ---------- */
   var PRODUCTS = {
-    InvoiceBatch:   { name: '請求書一括作成', page: 'InvoiceBatch.html', price: '¥1,980', booth: 'https://excel-temple.booth.pm/items/9001463', bundles: ['allin'], browsers: 'Chrome・Edge', what: '明細（CSV・Excel）から、取引先ごとの請求書をまとめて作り、1つのPDFに印刷・保存します。登録番号（適格請求書発行事業者）の欄があります。' },
-    NyukinCheck:    { name: '入金消込チェッカー', page: 'NyukinCheck.html', price: '¥1,980', booth: 'https://excel-temple.booth.pm/items/9001432', bundles: ['allin'], browsers: 'Chrome・Edge・Safari', what: '請求書の一覧と銀行の入出金明細（CSV・Excel）を照合し、「入金済み」「手数料差引」「要確認」などに分けます。振込名義と取引先の対応を覚えます。' },
-    KichoAuto:      { name: 'KichoAuto', page: 'KichoAuto.html', price: '¥1,980', booth: 'https://excel-temple.booth.pm/items/9001234', bundles: ['allin'], browsers: 'Chrome・Edge・Safari', what: 'カード・銀行の明細（CSV・Excel）から、キーワードで勘定科目を振り分けて仕訳帳と科目別の集計を作ります（Excel・CSVで保存）。' },
-    KintaiSum:      { name: '勤怠集計', page: 'KintaiSum.html', price: '¥1,980', booth: 'https://excel-temple.booth.pm/items/9001443', bundles: ['allin'], browsers: 'Chrome・Edge・Safari', what: 'タイムカード・勤怠データ（CSV・Excel）から、個人別の実働・時間外・深夜・法定休日の時間を月ごとに集計します。割増賃金の計算はしません。' },
-    DenchoNamer:    { name: '電帳リネーム', page: 'DenchoNamer.html', price: '¥1,980', booth: 'https://excel-temple.booth.pm/items/9001366', bundles: ['allin'], browsers: 'Chrome・Edge', what: '請求書・領収書のPDFを「日付_取引先_金額」の名前に付け直したコピーと、索引簿（Excel）をZIPで保存します。文字が選べるPDFは自動で読み取り、スキャン画像は手入力です。' },
-    DataClean:      { name: 'DataClean', page: 'DataClean.html', price: '¥1,980', booth: 'https://excel-temple.booth.pm/items/8999860', bundles: ['allin'], browsers: 'Chrome・Edge', what: '名簿の電話番号・郵便番号・日付などの書き方をそろえ、空白や重複した行を整理します。直したセルは色で確認できます。' },
-    LabelMaker:     { name: 'LabelMaker', page: 'LabelMaker.html', price: '¥1,480', booth: 'https://excel-temple.booth.pm/items/9000245', bundles: ['allin'], browsers: 'Chrome・Edge', what: '名簿（CSV・Excel）から宛名ラベルを印刷します。A4 12面などの用紙を選び、寸法を調整できます。' },
-    DataLens:       { name: 'DataLens', page: 'DataLens.html', price: '¥2,980', booth: 'https://excel-temple.booth.pm/items/8999831', bundles: ['allin'], browsers: 'Chrome・Edge', what: 'CSV・Excelを読み込んで、集計表（ピボット）とグラフ、月ごとの売上や商品のABC分析を作ります。' },
-    PDF2Excel:      { name: 'PDF→Excel', page: 'PDF2Excel.html', price: '¥2,480', booth: 'https://excel-temple.booth.pm/items/9000204', bundles: ['allin'], browsers: 'Chrome・Edge', what: '文字が選べるPDF（パソコンで作ったPDF）の表を、Excel・CSVにします。スキャンした画像だけのPDFは変換できません。' },
-    DiffCheck:      { name: 'DiffCheck', page: 'DiffCheck.html', price: '¥1,480', booth: 'https://excel-temple.booth.pm/items/9001545', bundles: ['allin'], browsers: 'Chrome・Edge・Safari', what: '2つのCSV・Excelをくらべ、追加・削除・変更された行とセルを色分けして一覧にします。' },
-    CustomerLens:   { name: 'CustomerLens', page: 'CustomerLens.html', price: '¥1,980', booth: 'https://excel-temple.booth.pm/items/9001525', bundles: ['allin'], browsers: 'Chrome・Edge・Safari', what: 'ショップやレジの注文データ（CSV・Excel）から、お客さんを「優良」「離れそう」などのグループに分け、リピート・定着率を出します。' },
-    SurveyLens:     { name: 'SurveyLens', page: 'SurveyLens.html', price: '¥1,980', booth: 'https://excel-temple.booth.pm/items/9000074', bundles: ['allin'], browsers: 'Chrome・Edge', what: 'フォームなどからダウンロードした回答（CSV・Excel）を、質問ごとの集計・グラフ・クロス集計にします。' },
-    QRBatch:        { name: 'QRBatch', page: 'QRBatch.html', price: '¥1,480', booth: 'https://excel-temple.booth.pm/items/9000288', bundles: ['allin'], browsers: 'Chrome・Edge', what: '一覧（CSV・Excel・貼り付け）から、QRコードをまとめて作って印刷・PNG保存します。QRの下に文字を2行まで入れられます（備品・在庫のラベル、名札、座席カードなど）。' },
-    PassAudit:      { name: 'PassAudit', page: 'PassAudit.html', price: '¥980', booth: 'https://excel-temple.booth.pm/items/9001499', bundles: ['allin'], browsers: '', what: 'ブラウザやパスワード管理アプリから書き出したCSVで、使い回し・弱いパスワードを見つけ、直す順番を示します。' },
-    AccountAudit:   { name: 'アカウント棚卸し', page: 'AccountAudit.html', price: '¥2,480', booth: 'https://excel-temple.booth.pm/items/9001383', bundles: ['allin'], browsers: 'Chrome・Edge・Safari', what: '社員名簿と各サービスのユーザー一覧（CSV・Excel）を照合し、退職した人のアカウントや管理者権限を一覧にします。' },
-    FlyerMaker:     { name: '物件資料（マイソク）かんたん作成', page: 'FlyerMaker.html', price: '¥2,980', booth: 'https://excel-temple.booth.pm/items/9005071', bundles: ['re8'], browsers: '', what: 'A4の物件チラシを作り、表示規約の必要な表示事項の記載もれをチェックします。Excelの物件一覧から一括作成もできます。' },
-    BaikaiContract: { name: '媒介契約書 かんたん作成', page: 'BaikaiContract.html', price: '¥2,980', booth: 'https://excel-temple.booth.pm/items/9004782', bundles: ['re8'], browsers: '', what: '国交省の標準媒介契約約款に沿って、専属専任・専任・一般の媒介契約書の下書きを作ります（印刷・PDF・Word保存）。' },
-    LeaseContract:  { name: '賃貸借契約書 かんたん作成', page: 'LeaseContract.html', price: '¥2,980', booth: 'https://excel-temple.booth.pm/items/9006035', bundles: ['re8'], browsers: '', what: '国交省の賃貸住宅標準契約書（普通借家・定期借家）への記入を補助します（印刷・PDF・Word保存）。' },
-    PropertySurvey: { name: '物件調査チェック', page: 'PropertySurvey.html', price: '¥2,980', booth: 'https://excel-temple.booth.pm/items/9004681', bundles: ['re8'], browsers: '', what: '現地・法務局・役所などの調査65項目をチェックし、窓口ごとの「行く前リスト」と調査報告書を作ります。' },
-    /* 8点セットにだけ入っている Excel の管理表（BOOTHのセット説明文で確認。単品ページ・体験版はなし） */
-    RE8Baikai:      { name: '媒介契約 期限管理表（Excel）', bundleOnly: 're8', needsExcel: true, bundles: ['re8'], what: 'レインズ登録（専任7日・専属専任5日、休業日を除く）・業務報告・有効期間の期限を管理し、媒介報酬の上限も計算します。' },
-    RE8Hankyo:      { name: '反響・追客管理表（Excel）', bundleOnly: 're8', needsExcel: true, bundles: ['re8'], what: '反響を1行ずつ記録し、今日連絡する人・連絡もれ・反響元別の成約率を出します。' },
-    RE8Koshin:      { name: '賃貸契約 更新・期限管理表（Excel）', bundleOnly: 're8', needsExcel: true, bundles: ['re8'], what: '賃貸契約の更新案内・定期借家の通知期間・火災保険・保証会社の期限を管理します。' }
+    /* 2026-12-12 販売終了のため空（診断ではMisaNeco Worksのツールを勧めない） */
   };
 
   var BUNDLES = {
-    re8:   { name: '不動産業務ツール 8点セット', price: '¥10,980', note: '単品合計¥21,340 → ¥10,980（買い切り）', booth: 'https://excel-temple.booth.pm/items/9004802', members: ['PropertySurvey', 'RE8Baikai', 'BaikaiContract', 'LeaseContract', 'FlyerMaker', 'RE8Hankyo', 'RE8Koshin'], contents: '物件調査チェック／媒介契約 期限管理表／媒介契約書 かんたん作成／賃貸借契約書 かんたん作成／物件資料（マイソク）かんたん作成／反響・追客管理表／賃貸契約 更新・期限管理表／投資用不動産 収支シミュレーター' },
-    allin: { name: '全部入り：オールインワン（20本）', price: '¥9,800', note: '単品合計¥39,100 → ¥9,800（買い切り）', booth: 'https://excel-temple.booth.pm/items/9001507', members: ['FileFlow', 'DataLens', 'DataClean', 'PDF2Excel', 'SurveyLens', 'ListGrab', 'LabelMaker', 'QRBatch', 'CustomerLens', 'DiffCheck', 'KichoAuto', 'DenchoNamer', 'MoneyLens', 'NyukinCheck', 'InvoiceBatch', 'KintaiSum', 'KeyScan', 'MailCheck', 'AccountAudit', 'PassAudit'], contents: '経理（KichoAuto・電帳リネーム・入金消込・請求書一括作成・勤怠集計など）、データ作業（DataLens・DataClean・PDF→Excel・LabelMaker など）、セキュリティ（PassAudit・アカウント棚卸し など）の20本' }
+    /* 2026-12-12 販売終了のため空 */
   };
 
   var INDUSTRIES = [
@@ -1424,6 +1401,9 @@
 
   /* 検索用のよみ（ひらがなで探しても見つかるように） */
   var YOMI = {'勤怠': 'きんたい', '請求': 'せいきゅう', '予約': 'よやく', '在庫': 'ざいこ', '見積': 'みつもり', '見積もり': 'みつもり', '発注': 'はっちゅう', '日報': 'にっぽう', '出欠': 'しゅっけつ', '月謝': 'げっしゃ', '会費': 'かいひ', '名簿': 'めいぼ', '写真': 'しゃしん', '工程': 'こうてい', '経費': 'けいひ', '仕訳': 'しわけ', '入金': 'にゅうきん', '宛名': 'あてな', '配車': 'はいしゃ', '清掃': 'せいそう', '出勤': 'しゅっきん', '残業': 'ざんぎょう', '送迎': 'そうげい', '研修': 'けんしゅう', '資格': 'しかく', '領収書': 'りょうしゅうしょ', '請求書': 'せいきゅうしょ', '納期': 'のうき', '案件': 'あんけん', '外注': 'がいちゅう', '出荷': 'しゅっか', '精算': 'せいさん', '寄付': 'きふ', '会計': 'かいけい', '集金': 'しゅうきん', '電気屋': 'でんきや', '電気工事': 'でんきこうじ', '水道屋': 'すいどうや', '水道': 'すいどう', '大工': 'だいく', '内装': 'ないそう', '建築': 'けんちく', '工務店': 'こうむてん', '民泊': 'みんぱく', '旅館': 'りょかん', '宿': 'やど', '塾': 'じゅく', '習い事': 'ならいごと', '倉庫': 'そうこ', '運送': 'うんそう', '配送': 'はいそう', '美容室': 'びよういん', '美容院': 'びよういん', '美容': 'びよう', '整骨院': 'せいこついん', '接骨院': 'せっこついん', '整体': 'せいたい', '歯科': 'しか', '保育園': 'ほいくえん', '保育': 'ほいく', '学童': 'がくどう', '自治会': 'じちかい', '町内会': 'ちょうないかい', '税理士': 'ぜいりし', '社労士': 'しゃろうし', '行政書士': 'ぎょうせいしょし', '保険': 'ほけん', '農業': 'のうぎょう', '農家': 'のうか', '漁業': 'ぎょぎょう', '漁師': 'りょうし', '葬儀': 'そうぎ', '警備': 'けいび', '造園': 'ぞうえん', '植木': 'うえき', '土木': 'どぼく', '引越し': 'ひっこし', '飲食': 'いんしょく', '居酒屋': 'いざかや', '介護': 'かいご', '教室': 'きょうしつ', '工場': 'こうじょう', '製造': 'せいぞう', '印刷': 'いんさつ', '広告': 'こうこく', '買取': 'かいとり', '直売所': 'ちょくばいじょ', '道の駅': 'みちのえき', '車検': 'しゃけん', '整備': 'せいび', '自動車': 'じどうしゃ', '不動産': 'ふどうさん', '士業': 'しぎょう', '小売': 'こうり', '結婚式': 'けっこんしき', '冠婚': 'かんこん'};
+  /* 2026-12-12 MisaNeco Works のツールは販売を終了：各業務の方法から外す */
+  TASKS.forEach(function (t) { t.m = t.m.filter(function (m) { return m.type !== 'tool'; }); });
+
   var DATA = {
     CHECKED: CHECKED, SOURCES: SOURCES, TYPES: TYPES, COST_LABEL: COST_LABEL, DIFF_LABEL: DIFF_LABEL,
     PRODUCTS: PRODUCTS, BUNDLES: BUNDLES, INDUSTRIES: INDUSTRIES, TASKS: TASKS, CATS: CATS, POPULAR: POPULAR, IND_NOTES: IND_NOTES, YOMI: YOMI

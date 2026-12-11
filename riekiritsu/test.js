@@ -144,7 +144,8 @@ eq(require('fs').readFileSync(__dirname+'/logic.js','utf8'),require('fs').readFi
 {// 11/6 計算のあとの案内（見本へ・公式LINEで無料の見本）：結果のすぐ下と、ページの下の2か所
 const ncs=html.match(/<aside class="next-cta"[^>]*>[\s\S]*?<\/aside>/g)||[];
 eq(ncs.length,2,'next-cta x2');
-eq(html.indexOf('class="next-cta"')>html.indexOf('id="out"')&&html.indexOf('class="next-cta"')<html.indexOf('<aside class="booth-next"'),true,'next-cta right below result');
+eq(html.indexOf('class="next-cta"')>html.indexOf('id="out"'),true,'next-cta below result');
+eq(/booth\.pm/.test(html),false,'2026-12-12 BOOTHへの案内なし');
 eq(html.lastIndexOf('class="next-cta"')<html.indexOf('<aside class="line-box"')&&html.lastIndexOf('class="next-cta"')>html.indexOf('利益率と上乗せ率のちがい'),true,'next-cta near bottom');
 ncs.forEach((b,i)=>{const w=i?'bottom':'result';
  eq(b.includes('見積から工程・請求までつなげたい方へ')&&b.includes('<a class="nc-btn nc-studio" href="../studio/" data-cta="riekiritsu_studio_'+w+'">業種別スタジオの見本を見る</a>'),true,'studio btn '+w);

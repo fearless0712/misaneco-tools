@@ -235,16 +235,16 @@ eq(!!pl && html.indexOf('class="promo promo-line"') > html.indexOf('aria-label="
 eq(/<a class="line" href="https:\/\/line\.me\/R\/ti\/p\/@736dykzx" target="_blank" rel="noopener" data-cta="studio_kensetsu_line">LINEで相談する<\/a>/.test(pl), true, 'LINEのボタン（短い文・計測の印）');
 eq(/困っていることを一言LINEで/.test(pl) && /ツールづくりのご相談/.test(pl) && !/48時間/.test(pl), true, 'LINEの案内の説明（写真1枚・48時間・名前と電話番号を隠す）');
 eq((html.match(/line\.me/g) || []).length, 1, 'LINEの案内は1つ');
-eq(/<a href="\/ig\/#kensetsu">製品版の案内を見る →<\/a>/.test(html) && html.indexOf('製品版の案内を見る') < html.indexOf('<header class="top">'), true, '製品版の案内は上の方にある');
+eq(html.indexOf('架空のデータで動く見本です') >= 0 && html.indexOf('架空のデータで動く見本です') < html.indexOf('<header class="top">'), true, '見本の案内は上の方にある');
 eq(/\.is-demo \.promo\{display:none\}/.test(fs.readFileSync(path.join(__dirname, 'assets/app.css'), 'utf8')), true, 'デモの録画ではLINEの案内も隠れる（.promo）');
 eq(/AI/.test(pl.replace(/<[^>]+>/g, '')), false, 'LINEの案内にAIの語なし');
 
 // 11/7 スマホの人の次の手：買えることの1行と、自分に送る（無料版と同じ mobile.js）
 {
   const _h = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'), _c = fs.readFileSync(path.join(__dirname, 'assets/app.css'), 'utf8');
-  const _p = (_h.match(/<aside class="promo" aria-label="製品版の案内">[\s\S]*?<\/aside>/) || [''])[0];
-  eq(_p.includes('<small class="promo-sp">スマホで買って、あとでパソコンでダウンロードできます</small>'), true, 'スマホで買える1行は製品版の案内の中');
-  eq(_p.includes('<a href="/ig/#kensetsu">製品版の案内を見る →</a>'), true, '製品版ボタンはそのまま（値段なし・/ig/ へ）');
+  const _p = (_h.match(/<aside class="promo" aria-label="見本の案内">[\s\S]*?<\/aside>/) || [''])[0];
+  eq(/製品版|買い切り|BOOTH|スマホで買って/.test(_p), false, '2026-12-12 販売終了：見本の案内に製品版・購入の文言なし');
+  eq(_p.includes('/ig/#kensetsu'), false, '2026-12-12 製品版の案内リンクなし');
   eq(/<span class="promo-send" id="mobileNote" hidden><button type="button" id="sendToSelf" data-share-title="[^"]+">パソコンで開くために、このページを自分に送る<\/button><span class="promo-msg" id="mobileMsg"/.test(_p), true, '自分に送る（スマホだけ出す部品）');
   eq(new RegExp('<script src="free/mobile\\.js\\?v=\\d+" defer></script>').test(_h), true, 'mobile.js を読む（?v= つき）');
   eq(/\.promo-send\[hidden\]\{display:none\}/.test(_c) && /assets\/app\.css\?v=\d+/.test(_h), true, 'パソコンでは隠れる・CSSは ?v= つき');

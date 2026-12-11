@@ -1,30 +1,22 @@
-// node ig/test.js         … IGまとめページのリンク・価格・外部URLの検査（BOOTHの控え erabikata/booth_snapshot.json と照合）
-// node ig/test.js --live  … 上に加えて、BOOTHの公開ページ（items/ID.json）を取得して価格・公開状態を照合（BOOTH公開後に使う）
+// node ig/test.js … IGまとめページのリンク・外部URLの検査（2026-12-12 BOOTHの商品は販売終了：スタジオは無料の見本だけ）
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-const snap = require('../erabikata/booth_snapshot.json').items;
 
 let pass = 0, fail = 0;
 function eq(a, b, msg) {
   const ok = JSON.stringify(a) === JSON.stringify(b);
   if (ok) pass++; else { fail++; console.log('NG', msg, '\n   got', JSON.stringify(a), '\n   exp', JSON.stringify(b)); }
 }
-const yen = n => '¥' + n.toLocaleString('en-US');
 
 // ---- 期待値（依頼文の価格表をテスト側に独立して持つ）----
 const APPS = [
-  { slug: 'kensetsu', id: 9042496, price: 9800, name: '建設スタジオ' },
-  { slug: 'kuruma', id: 9042525, price: 7800, name: '車屋・バイク屋スタジオ' },
-  { slug: 'keiri', id: 9042539, price: 6800, name: '経理・事務スタジオ' },
-  { slug: 'fudosan', id: 9061394, price: 9800, name: '不動産スタジオ' },
-];
-const SETS = [
-  { slug: 'kensetsu', id: 9025293, price: 6980 },
-  { slug: 'kuruma', id: 9026647, price: 4980 },
-  { slug: 'keiri', id: 9001410, price: 3980 },
+  { slug: 'kensetsu', name: '建設スタジオ' },
+  { slug: 'kuruma', name: '車屋・バイク屋スタジオ' },
+  { slug: 'keiri', name: '経理・事務スタジオ' },
+  { slug: 'fudosan', name: '不動産スタジオ' },
 ];
 
 // ---- 基本 ----
@@ -56,27 +48,18 @@ eq(/確認していません|未確認|確かめていません|確認したの�
 const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 eq(sm.includes('/ig/'), false, 'サイトマップに載せない');
 
-// ---- アプリ版4枚 ----
+// ---- スタジオ4枚（無料の見本だけ・価格と購入リンクなし）----
+eq(/booth\.pm|BOOTH|買い切り|data-price|¥\d/.test(html), false, '2026-12-12 販売終了：BOOTH・価格の表記なし');
+eq(html.includes('/erabikata/'), false, '選び方ページ（終了）へのリンクなし');
 for (const a of APPS) {
-  const url = 'https://excel-temple.booth.pm/items/' + a.id;
-  const i = html.indexOf(url);
-  eq(i > 0, true, a.name + ' BOOTHリンクあり');
-  const card = html.slice(html.lastIndexOf('<section', i), html.indexOf('</section>', i));
+  const i = html.indexOf('<section class="card" id="' + a.slug + '"');
+  const card = html.slice(i, html.indexOf('</section>', i));
   eq(card.includes('<h3>' + a.name + '</h3>'), true, a.name + ' カードの名前');
-  eq(card.includes('data-price="' + a.price + '"'), true, a.name + ' 価格データ');
-  eq(card.includes(yen(a.price) + '<small>'), true, a.name + ' 表示価格');
-  eq(card.includes('BOOTHで見る（' + yen(a.price) + '）'), true, a.name + ' ボタンの価格');
   eq(card.includes('href="/studio/' + a.slug + '/"'), true, a.name + ' 見本リンク');
   if (a.slug === 'kensetsu') eq(card.includes('href="/studio/kensetsu/free/"'), true, a.name + ' 無料版ダウンロードへのリンク');
   eq(card.includes('src="assets/' + a.slug + '.jpg"'), true, a.name + ' サムネ');
   eq(fs.existsSync(path.join(__dirname, 'assets', a.slug + '.jpg')), true, a.name + ' サムネのファイル');
-  // BOOTHの控えにあれば一致（公開前は控えにないので省略）
-  if (snap[a.id]) eq(snap[a.id].price, a.price, a.name + ' BOOTHの控えと一致');
 }
-
-// ---- Excel版：11/25 数を絞って、選び方ページへの1行に（セットの価格は /erabikata/ のテストで照合）----
-eq(html.includes('<a class="row" href="/erabikata/" data-ig="excel_erabikata">'), true, 'Excel版は選び方ページへの1行');
-for (const s of SETS) eq(snap[s.id] && snap[s.id].price, s.price, s.slug + ' セット価格の控え（--live で公開ページと照合）');
 
 // ---- リンク：サイト内パスは存在、外部は booth.pm と equaglobal.com だけ ----
 const hrefs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m => m[1]).filter(h => !/googletagmanager\.com/.test(h)).map(h => h.replace(/\?.*$/, ''));
@@ -87,18 +70,16 @@ for (const h of hrefs) {
   } else if (/^https?:/.test(h)) {
     ext++;
     const host = new URL(h).hostname;
-    eq(/(^|\.)booth\.pm$/.test(host) || /(^|\.)equaglobal\.com$/.test(host) || h === 'https://line.me/R/ti/p/@736dykzx' || h === 'https://px.a8.net/svt/ejp', true, '外部URLは booth.pm / equaglobal.com / 公式LINE / A8（PR1つ）だけ：' + h);
+    eq(/(^|\.)equaglobal\.com$/.test(host) || h === 'https://line.me/R/ti/p/@736dykzx' || h === 'https://px.a8.net/svt/ejp', true, '外部URLは equaglobal.com / 公式LINE / A8（PR1つ）だけ：' + h);
   } else {
     const p = h.startsWith('/') ? path.join(ROOT, h) : path.join(__dirname, h);
     const f = h.endsWith('/') ? path.join(p, 'index.html') : p;
     eq(fs.existsSync(f), true, 'リンク先が存在：' + h);
   }
 }
-eq(ext, 6, '外部リンクの数（BOOTH4＝スタジオ4種、公式LINE1、A8のPR1）');
+eq(ext, 2, '外部リンクの数（公式LINE1、A8のPR1）');
 // 11/7 スマホの人の次の手：買えることの1行・自分に送る・計算のリールの入口・LINEの案内
-const SP = 'スマホで買って、あとでパソコンでダウンロードできます';
-eq((html.match(new RegExp('<p class="sp">' + SP + '</p>', 'g')) || []).length, 4, 'スマホで買える1行：アプリ版の4枚すべて');
-for (const a of APPS) { const i = html.indexOf('<section class="card" id="' + a.slug + '"'); const c = html.slice(i, html.indexOf('</section>', i)); eq(c.includes('<p class="sp">' + SP + '</p>') && c.indexOf('<p class="sp">') > c.indexOf('BOOTHで見る'), true, a.name + ' 1行はボタンの下'); }
+eq(/スマホで買って/.test(html), false, '2026-12-12 購入の1行なし');
 eq(/<aside class="mobile-note" id="mobileNote" hidden[^>]*><button type="button" class="mn-btn" id="sendToSelf" data-ig="send_to_self" data-share-title="[^"]+">パソコンで開くために、このページを自分に送る<\/button><p class="mn-msg" id="mobileMsg"/.test(html), true, '自分に送る（スマホだけ出す部品）');
 eq(fs.existsSync(path.join(ROOT, 'studio/kensetsu/free/mobile.js')), true, 'mobile.js がある');
 // ---- 11/25 1本道：いちばん上に、伸びているリール（7掛けで仕入れて2割引きで売る）に合う入口を1つだけ ----
@@ -172,19 +153,7 @@ eq(LINES <= 4, true, '下の行リンクは数を絞る（4つまで）：' + LI
   eq(threw, false, 'gtag がなくても止まらない');
 }
 
-async function live() {
-  const ids = [...APPS.map(a => [a.id, a.price, a.name]), ...SETS.map(s => [s.id, s.price, s.slug + 'セット'])];
-  for (const [id, price, name] of ids) {
-    try {
-      const r = await fetch('https://booth.pm/ja/items/' + id + '.json', { headers: { 'User-Agent': 'Mozilla/5.0 (ig hub test)' } });
-      eq(r.status, 200, name + ' BOOTH公開中 ' + id);
-      if (r.ok) { const j = await r.json(); eq(j.variations && j.variations[0] ? j.variations[0].price : Number(String(j.price).replace(/[^\d]/g, '')), price, name + ' BOOTHの公開価格 ' + id); }
-    } catch (e) { eq(String(e), 'ok', name + ' BOOTH取得 ' + id); }
-  }
-}
-
 (async () => {
-  if (process.argv.includes('--live')) await live();
   console.log(`ig/test.js: ${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })();

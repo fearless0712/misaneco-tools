@@ -88,26 +88,12 @@
   /* ---------- MisaNeco Works products (Gumroad, checked 2026-10-19, HTTP 200, USD) ----------
      demo: English-capable browser demo in ../ (switches to English for non-Japanese browsers; menu at top) */
   var GR = 'https://comedyverse.gumroad.com/l/';
+  /* 2026-12-12: other products were removed from sale; only the Rental tracker remains */
   var PRODUCTS = {
-    DataClean:    { name: 'DataClean', url: GR + 'iaynkf', price: '$15', demo: 'DataClean.html', bundles: ['toolkit'], what: 'Cleans a messy customer list or CSV on your computer: phone numbers, dates, emails, names and duplicates.' },
-    DataLens:     { name: 'DataLens', url: GR + 'mnoqa', price: '$19', demo: 'DataLens.html', bundles: ['toolkit'], what: 'Turns a CSV or Excel export into pivots, charts, sales and ABC analysis, offline.' },
-    FileFlow:     { name: 'FileFlow', url: GR + 'fmzgco', price: '$19', demo: null, bundles: ['toolkit'], what: 'Everyday PDF, image and spreadsheet chores on your own computer (for example combining PDFs, resizing images, merging CSV/Excel files).' },
-    PDF2Excel:    { name: 'PDF to Excel', url: GR + 'qmvdib', price: '$19', demo: 'PDF2Excel.html', bundles: [], what: 'Converts tables in PDFs (invoices, statements) to Excel on your computer, no upload. Text-based PDFs only (not scanned images).' },
-    MoneyLens:    { name: 'MoneyLens', url: GR + 'kxqeaj', price: '$19', demo: 'MoneyLens.html', bundles: [], what: 'Analyzes bank/card CSV statements offline to show where money goes and find forgotten subscriptions.' },
-    SurveyLens:   { name: 'SurveyLens', url: GR + 'sxhrlr', price: '$19', demo: 'SurveyLens.html', bundles: [], what: 'Turns survey responses (Google Forms export or CSV) into charts, cross-tabs and NPS, offline.' },
-    CustomerLens: { name: 'CustomerLens', url: GR + 'hgoqqb', price: '$19', demo: null, bundles: [], what: 'RFM customer analysis from your store or POS order export: who your best customers are and who is slipping away.' },
-    LabelMaker:   { name: 'LabelMaker', url: GR + 'synhkp', price: '$12', demo: 'LabelMaker.html', bundles: [], what: 'Prints address labels from a CSV/Excel list on common label sheets, no mail merge setup.' },
-    QRBatch:      { name: 'QRBatch', url: GR + 'mcdjc', price: '$12', demo: 'QRBatch.html', bundles: [], what: 'Bulk QR codes from a CSV/Excel list: asset tags, product links, event tickets, member IDs.' },
-    DiffCheck:    { name: 'DiffCheck', url: GR + 'zoqcha', price: '$9', demo: null, bundles: [], what: 'Compares the old and new version of a spreadsheet (Excel/CSV) and shows exactly what changed.' },
-    ListGrab:     { name: 'ListGrab', url: GR + 'ldxoh', price: '$12', demo: null, bundles: [], what: 'A bookmarklet that copies a table or repeating list on a web page into CSV/Excel.' },
-    MailCheck:    { name: 'MailCheck', url: GR + 'ijync', price: '$12', demo: 'MailCheck.html?lang=en', bundles: [], what: 'Paste an email\'s source (or drop an .eml file) to see spoofing and phishing warning signs in plain language.' },
-    LinkCheck:    { name: 'LinkCheck', url: GR + 'zbifa', price: '$7', demo: 'LinkCheck.html?lang=en', bundles: [], what: 'Checks a suspicious text message, DM or URL without opening the link.' },
-    PassAudit:    { name: 'PassAudit', url: GR + 'vkjob', price: '$9', demo: 'PassAudit.html?lang=en', bundles: [], what: 'Finds reused and weak passwords in a password export (CSV) from your browser or password manager.' },
-    KeyScan:      { name: 'KeyScan', url: GR + 'maogrj', price: '$15', demo: 'KeyScan.html', bundles: [], what: 'Finds API keys, tokens, private keys and hard-coded passwords left in a folder, with file and line number.' },
     RentalTracker:{ name: 'Rental Property Income & Expense Tracker', url: GR + 'cxqkwn', price: '$12', demo: null, bundles: [], needsSheet: true, what: 'A spreadsheet (Excel + Google Sheets) to track rent, expenses, tenants and lease end dates for up to 20 properties, with NOI and cash flow per property.' }
   };
   var BUNDLES = {
-    toolkit: { name: 'Offline Office Toolkit (FileFlow + DataLens + DataClean)', url: GR + 'vwxibw', price: '$39', members: ['FileFlow', 'DataLens', 'DataClean'] }
+    /* 2026-12-12: bundle removed from sale */
   };
   /* Free tool (no purchase) */
   var FREE_TOOLS = { FileFlowLite: { name: 'FileFlow Lite (free PDF merger)', page: 'FileFlowLite.html' } };
@@ -737,6 +723,9 @@
     courier: ['routes', 'dispatch', 'rota', 'mileage', 'invoice'],
     nonprofit: ['donors', 'members', 'newsletter', 'volunteers', 'attendance', 'guests']
   };
+
+  /* 2026-12-12: drop tool methods whose product is no longer sold */
+  TASKS.forEach(function (t) { t.m = t.m.filter(function (m) { return m.type !== 'tool' || !!PRODUCTS[m.product]; }); });
 
   var DATA = {
     CHECKED: CHECKED, SOURCES: SOURCES, COUNTRIES: COUNTRIES, TYPES: TYPES, COST_LABEL: COST_LABEL, DIFF_LABEL: DIFF_LABEL,
