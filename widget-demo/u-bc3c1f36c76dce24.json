@@ -1,36 +1,36 @@
 {
  "notice": "実際の記録から計算",
- "generated_at": "2026-12-14T21:35:17.822008+09:00",
+ "generated_at": "2026-12-16T21:35:23.256145+09:00",
  "assumption": "直近の記録の減り方（週の枠は24時間・セッションは2時間の差）が続くと仮定",
  "alert_level": 0,
  "alert": false,
  "alert_text": "",
- "speech": "Claudeは今週の枠が残り44パーセント。このペースだと12/17(木) 2時ごろに使い切ります。リセットは12/19(土) 0:00なので、1日21時間ほど足りません。重い作業はリセット後に。ほかは、ChatGPT100パーセント、Gemini93パーセント、Grok0パーセント（ファストは使える）、Muse100パーセント、Copilot100パーセント。",
+ "speech": "Claudeは今週の枠が残り38パーセント。記録が1回だけです（予測は記録が増えると出ます）。ほかは、ChatGPT100パーセント、Gemini93パーセント、Grok0パーセント（ファストは使える）、Muse100パーセント、Copilot100パーセント。",
  "fx": {
-  "usd_jpy": 161.2,
-  "date": "2026-12-11",
+  "usd_jpy": 162.04,
+  "date": "2026-12-15",
   "source": "ECB参考レート（frankfurter）"
  },
  "flat": {
-  "claude_pct": "44",
+  "claude_pct": "38",
   "claude_bar": "■■■■□□□□□□",
-  "claude_runout": "12/17(木) 2時ごろ",
-  "claude_reset": "12/19(土) 0:00",
-  "claude_resetleft": "Sat 12/19 0:00 (4d left)",
-  "claude_pctlabel": "44%",
-  "claude_usedlabel": "56%",
-  "claude_pct_ok": "44%",
-  "claude_pct_low": " ",
-  "claude_status": "Runs out 12/17 2:00  56%",
-  "claude_comment": "Runs out 12/17 2:00",
-  "claude_advice": "残り44%・リセットまで4日2時間 → 重い作業はリセット後に",
-  "claude_line": "Claude  44%",
-  "claude_spark": "▄▄▃▂▇▆▄",
+  "claude_runout": "予測は記録待ち",
+  "claude_reset": "12/18(金) 23:59",
+  "claude_resetleft": "Fri 12/18 23:59 (2d left)",
+  "claude_pctlabel": "38%",
+  "claude_usedlabel": "62%",
+  "claude_pct_ok": " ",
+  "claude_pct_low": "38%",
+  "claude_status": "Measuring  62%",
+  "claude_comment": "Measuring",
+  "claude_advice": "記録が1回だけです（予測は記録が増えると出ます）",
+  "claude_line": "Claude  38%",
+  "claude_spark": "▃▂▇▆▄ ▄",
   "chatgpt_pct": "100",
   "chatgpt_bar": "■■■■■■■■■■",
   "chatgpt_runout": "予測は記録待ち",
   "chatgpt_reset": "12/21(月) 13:36",
-  "chatgpt_resetleft": "Mon 12/21 13:36 (6d left)",
+  "chatgpt_resetleft": "Mon 12/21 13:36 (4d left)",
   "chatgpt_pctlabel": "100%",
   "chatgpt_usedlabel": "0%",
   "chatgpt_pct_ok": "100%",
@@ -39,12 +39,12 @@
   "chatgpt_comment": "Measuring",
   "chatgpt_advice": "記録が1回だけです（予測は記録が増えると出ます）",
   "chatgpt_line": "ChatGPT  100%",
-  "chatgpt_spark": "███████",
+  "chatgpt_spark": "█████  ",
   "gemini_pct": "93",
   "gemini_bar": "■■■■■■■■■□",
   "gemini_runout": "リセットまで持つ",
   "gemini_reset": "12/20(日) 17:50",
-  "gemini_resetleft": "Sun 12/20 17:50 (5d left)",
+  "gemini_resetleft": "Sun 12/20 17:50 (3d left)",
   "gemini_pctlabel": "93%",
   "gemini_usedlabel": "7%",
   "gemini_pct_ok": "93%",
@@ -53,26 +53,26 @@
   "gemini_comment": "Lasts to reset",
   "gemini_advice": "このペースでちょうど足りそう",
   "gemini_line": "Gemini  93%",
-  "gemini_spark": "███████",
+  "gemini_spark": "█████  ",
   "grok_pct": "0",
   "grok_bar": "□□□□□□□□□□",
   "grok_runout": "リセットまで持つ",
   "grok_reset": "12/18(金) 9:00",
-  "grok_resetleft": "Fri 12/18 9:00 (3d left)",
+  "grok_resetleft": "Fri 12/18 9:00 (1d left)",
   "grok_pctlabel": "0%",
   "grok_usedlabel": "100%",
   "grok_pct_ok": " ",
   "grok_pct_low": "0%",
   "grok_status": "Fast OK  100%",
   "grok_comment": "Fast OK",
-  "grok_advice": "残り0%・リセットまで3日11時間 → 急ぎ以外はリセット後に",
+  "grok_advice": "残り0%・リセットまで1日11時間 → 急ぎ以外はリセット後に",
   "grok_line": "Grok  0% (Fast OK)",
-  "grok_spark": "▁▁▁█▁▁▁",
+  "grok_spark": "▁█▁▁▁  ",
   "muse_pct": "100",
   "muse_bar": "■■■■■■■■■■",
   "muse_runout": "リセットまで持つ",
   "muse_reset": "12/19(土) 0:00",
-  "muse_resetleft": "Sat 12/19 0:00 (4d left)",
+  "muse_resetleft": "Sat 12/19 0:00 (2d left)",
   "muse_pctlabel": "100%",
   "muse_usedlabel": "0%",
   "muse_pct_ok": "100%",
@@ -81,12 +81,12 @@
   "muse_comment": "Lasts to reset",
   "muse_advice": "余りそう（リセット時に約100%残る） → 今日のうちに大きい作業を",
   "muse_line": "Muse  100%",
-  "muse_spark": "███████",
+  "muse_spark": "█████  ",
   "copilot_pct": "100",
   "copilot_bar": "■■■■■■■■■■",
   "copilot_runout": "リセットまで持つ",
   "copilot_reset": "1/1(金) 0:00",
-  "copilot_resetleft": "Fri 1/1 0:00 (17d left)",
+  "copilot_resetleft": "Fri 1/1 0:00 (15d left)",
   "copilot_pctlabel": "100%",
   "copilot_usedlabel": "0%",
   "copilot_pct_ok": "100%",
@@ -95,13 +95,13 @@
   "copilot_comment": "Lasts to reset",
   "copilot_advice": "余りそう（リセット時に約100%残る） → 今日のうちに大きい作業を",
   "copilot_line": "Copilot  100%",
-  "copilot_spark": "███████",
-  "updated_text": "Updated 12/14 21:35",
-  "forecast_text": "⚠ Claude 12/17(木) 2時ごろ切れ",
-  "footer": "Updated 12/14 21:35"
+  "copilot_spark": "█████  ",
+  "updated_text": "Updated 12/16 21:35",
+  "forecast_text": "全部持つ",
+  "footer": "Updated 12/16 21:35"
  },
  "pct": {
-  "claude": 44.0,
+  "claude": 38.0,
   "chatgpt": 100.0,
   "gemini": 93.0,
   "grok": 0.0,
@@ -114,35 +114,35 @@
    "name": "Claude",
    "display": "shown",
    "source": "claude.ai/settings/usage（現在のセッション・今週：「○% 使用済み」「○○にリセット」）Maxプラン",
-   "remaining": 44.0,
+   "remaining": 38.0,
    "zero_note": null,
    "meters": [
     {
-     "remaining_pct": 44.0,
-     "used_pct": 56.0,
+     "remaining_pct": 38.0,
+     "used_pct": 62.0,
      "bar": "■■■■□□□□□□",
-     "as_of": "2026-12-14T21:35:17+09:00",
-     "resets_at": "2026-12-19T00:00:00+09:00",
-     "resets_text": "12/19(土) 0:00",
-     "hours_to_reset": 98.41,
-     "rate_pct_per_hour": 0.833,
-     "runout_at": "2026-12-17T02:23:06+09:00",
-     "runout_text": "12/17(木) 2時ごろ",
-     "runs_out_before_reset": true,
-     "short_hours": 45.62,
+     "as_of": "2026-12-16T21:35:22+09:00",
+     "resets_at": "2026-12-18T23:59:59+09:00",
+     "resets_text": "12/18(金) 23:59",
+     "hours_to_reset": 50.41,
+     "rate_pct_per_hour": null,
+     "runout_at": null,
+     "runout_text": "",
+     "runs_out_before_reset": null,
+     "short_hours": null,
      "surplus_at_reset_pct": null,
      "id": "weekly",
      "label": "今週",
-     "advice": "残り44%・リセットまで4日2時間 → 重い作業はリセット後に"
+     "advice": "記録が1回だけです（予測は記録が増えると出ます）"
     },
     {
-     "remaining_pct": 84.0,
-     "used_pct": 16.0,
-     "bar": "■■■■■■■■□□",
-     "as_of": "2026-12-14T21:35:17+09:00",
-     "resets_at": "2026-12-14T23:00:00+09:00",
-     "resets_text": "12/14(月) 23:00",
-     "hours_to_reset": 1.41,
+     "remaining_pct": 67.0,
+     "used_pct": 33.0,
+     "bar": "■■■■■■■□□□",
+     "as_of": "2026-12-16T21:35:22+09:00",
+     "resets_at": "2026-12-16T22:09:59+09:00",
+     "resets_text": "12/16(水) 22:09",
+     "hours_to_reset": 0.58,
      "rate_pct_per_hour": null,
      "runout_at": null,
      "runout_text": "",
@@ -155,56 +155,56 @@
     }
    ],
    "main": {
-    "remaining_pct": 44.0,
-    "used_pct": 56.0,
+    "remaining_pct": 38.0,
+    "used_pct": 62.0,
     "bar": "■■■■□□□□□□",
-    "as_of": "2026-12-14T21:35:17+09:00",
-    "resets_at": "2026-12-19T00:00:00+09:00",
-    "resets_text": "12/19(土) 0:00",
-    "hours_to_reset": 98.41,
-    "rate_pct_per_hour": 0.833,
-    "runout_at": "2026-12-17T02:23:06+09:00",
-    "runout_text": "12/17(木) 2時ごろ",
-    "runs_out_before_reset": true,
-    "short_hours": 45.62,
+    "as_of": "2026-12-16T21:35:22+09:00",
+    "resets_at": "2026-12-18T23:59:59+09:00",
+    "resets_text": "12/18(金) 23:59",
+    "hours_to_reset": 50.41,
+    "rate_pct_per_hour": null,
+    "runout_at": null,
+    "runout_text": "",
+    "runs_out_before_reset": null,
+    "short_hours": null,
     "surplus_at_reset_pct": null,
     "id": "weekly",
     "label": "今週",
-    "advice": "残り44%・リセットまで4日2時間 → 重い作業はリセット後に"
+    "advice": "記録が1回だけです（予測は記録が増えると出ます）"
    },
-   "advice": "残り44%・リセットまで4日2時間 → 重い作業はリセット後に",
+   "advice": "記録が1回だけです（予測は記録が増えると出ます）",
    "history": {
     "dates": [
-     "12/8",
-     "12/9",
      "12/10",
      "12/11",
      "12/12",
      "12/13",
-     "12/14"
+     "12/14",
+     "12/15",
+     "12/16"
     ],
     "remaining_pct": [
-     46.0,
-     39.0,
      25.0,
      17.0,
      80.0,
      64.0,
-     44.0
+     44.0,
+     null,
+     38.0
     ],
-    "spark": "▄▄▃▂▇▆▄"
+    "spark": "▃▂▇▆▄ ▄"
    },
    "value": {
-    "monthly_fee_jpy": 17732,
+    "monthly_fee_jpy": 17824,
     "days_in_month": 31,
-    "elapsed_days": 14,
-    "used_pts_month": 148.0,
-    "yen_per_pct": 40.04,
-    "used_value_jpy": 5925,
-    "utilization_pct": 74.0,
-    "text": "1%あたり約40.0円・今月は月額の74%分を使えている"
+    "elapsed_days": 16,
+    "used_pts_month": 154.0,
+    "yen_per_pct": 40.25,
+    "used_value_jpy": 6198,
+    "utilization_pct": 67.4,
+    "text": "1%あたり約40.2円・今月は月額の67%分を使えている"
    },
-   "line": "Claude  44%"
+   "line": "Claude  38%"
   },
   {
    "id": "chatgpt",
@@ -221,7 +221,7 @@
      "as_of": "2026-12-14T13:37:30+09:00",
      "resets_at": "2026-12-21T13:36:00+09:00",
      "resets_text": "12/21(月) 13:36",
-     "hours_to_reset": 160.01,
+     "hours_to_reset": 112.01,
      "rate_pct_per_hour": null,
      "runout_at": null,
      "runout_text": "",
@@ -239,7 +239,7 @@
      "as_of": "2026-12-14T13:37:30+09:00",
      "resets_at": "2026-12-14T18:36:00+09:00",
      "resets_text": "12/14(月) 18:36",
-     "hours_to_reset": -2.99,
+     "hours_to_reset": -50.99,
      "rate_pct_per_hour": null,
      "runout_at": null,
      "runout_text": "",
@@ -258,7 +258,7 @@
     "as_of": "2026-12-14T13:37:30+09:00",
     "resets_at": "2026-12-21T13:36:00+09:00",
     "resets_text": "12/21(月) 13:36",
-    "hours_to_reset": 160.01,
+    "hours_to_reset": 112.01,
     "rate_pct_per_hour": null,
     "runout_at": null,
     "runout_text": "",
@@ -272,13 +272,13 @@
    "advice": "記録が1回だけです（予測は記録が増えると出ます）",
    "history": {
     "dates": [
-     "12/8",
-     "12/9",
      "12/10",
      "12/11",
      "12/12",
      "12/13",
-     "12/14"
+     "12/14",
+     "12/15",
+     "12/16"
     ],
     "remaining_pct": [
      100.0,
@@ -286,15 +286,15 @@
      100.0,
      100.0,
      100.0,
-     100.0,
-     100.0
+     null,
+     null
     ],
-    "spark": "███████"
+    "spark": "█████  "
    },
    "value": {
     "monthly_fee_jpy": 3000,
     "days_in_month": 31,
-    "elapsed_days": 14,
+    "elapsed_days": 16,
     "used_pts_month": 0.0,
     "yen_per_pct": 6.77,
     "used_value_jpy": 0,
@@ -318,7 +318,7 @@
      "as_of": "2026-12-14T13:37:31+09:00",
      "resets_at": "2026-12-20T17:50:00+09:00",
      "resets_text": "12/20(日) 17:50",
-     "hours_to_reset": 140.25,
+     "hours_to_reset": 92.24,
      "rate_pct_per_hour": 0.437,
      "runout_at": "2026-12-23T10:12:54.571429+09:00",
      "runout_text": "12/23(水) 10時ごろ",
@@ -336,7 +336,7 @@
      "as_of": "2026-12-14T13:37:30+09:00",
      "resets_at": "2026-12-14T16:50:00+09:00",
      "resets_text": "12/14(月) 16:50",
-     "hours_to_reset": -4.75,
+     "hours_to_reset": -52.76,
      "rate_pct_per_hour": null,
      "runout_at": null,
      "runout_text": "",
@@ -355,7 +355,7 @@
     "as_of": "2026-12-14T13:37:31+09:00",
     "resets_at": "2026-12-20T17:50:00+09:00",
     "resets_text": "12/20(日) 17:50",
-    "hours_to_reset": 140.25,
+    "hours_to_reset": 92.24,
     "rate_pct_per_hour": 0.437,
     "runout_at": "2026-12-23T10:12:54.571429+09:00",
     "runout_text": "12/23(水) 10時ごろ",
@@ -369,24 +369,24 @@
    "advice": "このペースでちょうど足りそう",
    "history": {
     "dates": [
-     "12/8",
-     "12/9",
      "12/10",
      "12/11",
      "12/12",
      "12/13",
-     "12/14"
+     "12/14",
+     "12/15",
+     "12/16"
     ],
     "remaining_pct": [
      96.0,
      96.0,
-     96.0,
-     96.0,
      91.0,
      100.0,
-     93.0
+     93.0,
+     null,
+     null
     ],
-    "spark": "███████"
+    "spark": "█████  "
    },
    "value": null,
    "line": "Gemini  93%"
@@ -406,7 +406,7 @@
      "as_of": "2026-12-14T13:37:31+09:00",
      "resets_at": "2026-12-18T09:00:00+09:00",
      "resets_text": "12/18(金) 9:00",
-     "hours_to_reset": 83.41,
+     "hours_to_reset": 35.41,
      "rate_pct_per_hour": 0.0,
      "runout_at": null,
      "runout_text": "",
@@ -415,7 +415,7 @@
      "surplus_at_reset_pct": 0.0,
      "id": "weekly",
      "label": "今週",
-     "advice": "残り0%・リセットまで3日11時間 → 急ぎ以外はリセット後に"
+     "advice": "残り0%・リセットまで1日11時間 → 急ぎ以外はリセット後に"
     }
    ],
    "main": {
@@ -425,7 +425,7 @@
     "as_of": "2026-12-14T13:37:31+09:00",
     "resets_at": "2026-12-18T09:00:00+09:00",
     "resets_text": "12/18(金) 9:00",
-    "hours_to_reset": 83.41,
+    "hours_to_reset": 35.41,
     "rate_pct_per_hour": 0.0,
     "runout_at": null,
     "runout_text": "",
@@ -434,29 +434,29 @@
     "surplus_at_reset_pct": 0.0,
     "id": "weekly",
     "label": "今週",
-    "advice": "残り0%・リセットまで3日11時間 → 急ぎ以外はリセット後に"
+    "advice": "残り0%・リセットまで1日11時間 → 急ぎ以外はリセット後に"
    },
-   "advice": "残り0%・リセットまで3日11時間 → 急ぎ以外はリセット後に",
+   "advice": "残り0%・リセットまで1日11時間 → 急ぎ以外はリセット後に",
    "history": {
     "dates": [
-     "12/8",
-     "12/9",
      "12/10",
      "12/11",
      "12/12",
      "12/13",
-     "12/14"
+     "12/14",
+     "12/15",
+     "12/16"
     ],
     "remaining_pct": [
-     0.0,
-     0.0,
      0.0,
      100.0,
      0.0,
      0.0,
-     0.0
+     0.0,
+     null,
+     null
     ],
-    "spark": "▁▁▁█▁▁▁"
+    "spark": "▁█▁▁▁  "
    },
    "value": null,
    "line": "Grok  0% (Fast OK)"
@@ -476,7 +476,7 @@
      "as_of": "2026-12-14T07:38:32+09:00",
      "resets_at": "2026-12-19T00:00:00+09:00",
      "resets_text": "12/19(土) 0:00",
-     "hours_to_reset": 98.41,
+     "hours_to_reset": 50.41,
      "rate_pct_per_hour": 0.0,
      "runout_at": null,
      "runout_text": "",
@@ -495,7 +495,7 @@
     "as_of": "2026-12-14T07:38:32+09:00",
     "resets_at": "2026-12-19T00:00:00+09:00",
     "resets_text": "12/19(土) 0:00",
-    "hours_to_reset": 98.41,
+    "hours_to_reset": 50.41,
     "rate_pct_per_hour": 0.0,
     "runout_at": null,
     "runout_text": "",
@@ -509,24 +509,24 @@
    "advice": "余りそう（リセット時に約100%残る） → 今日のうちに大きい作業を",
    "history": {
     "dates": [
-     "12/8",
-     "12/9",
      "12/10",
      "12/11",
      "12/12",
      "12/13",
-     "12/14"
+     "12/14",
+     "12/15",
+     "12/16"
     ],
     "remaining_pct": [
-     98.0,
-     98.0,
      98.0,
      97.0,
      94.0,
      100.0,
-     100.0
+     100.0,
+     null,
+     null
     ],
-    "spark": "███████"
+    "spark": "█████  "
    },
    "value": null,
    "line": "Muse  100%"
@@ -546,7 +546,7 @@
      "as_of": "2026-12-14T13:37:31+09:00",
      "resets_at": "2027-01-01T00:00:00+09:00",
      "resets_text": "1/1(金) 0:00",
-     "hours_to_reset": 410.41,
+     "hours_to_reset": 362.41,
      "rate_pct_per_hour": 0.0,
      "runout_at": null,
      "runout_text": "",
@@ -565,7 +565,7 @@
     "as_of": "2026-12-14T13:37:31+09:00",
     "resets_at": "2027-01-01T00:00:00+09:00",
     "resets_text": "1/1(金) 0:00",
-    "hours_to_reset": 410.41,
+    "hours_to_reset": 362.41,
     "rate_pct_per_hour": 0.0,
     "runout_at": null,
     "runout_text": "",
@@ -579,13 +579,13 @@
    "advice": "余りそう（リセット時に約100%残る） → 今日のうちに大きい作業を",
    "history": {
     "dates": [
-     "12/8",
-     "12/9",
      "12/10",
      "12/11",
      "12/12",
      "12/13",
-     "12/14"
+     "12/14",
+     "12/15",
+     "12/16"
     ],
     "remaining_pct": [
      100.0,
@@ -593,10 +593,10 @@
      100.0,
      100.0,
      100.0,
-     100.0,
-     100.0
+     null,
+     null
     ],
-    "spark": "███████"
+    "spark": "█████  "
    },
    "value": null,
    "line": "Copilot  100%"
