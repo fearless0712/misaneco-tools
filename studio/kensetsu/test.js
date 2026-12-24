@@ -219,7 +219,7 @@ eq(GA.problems, [], 'GA（アクセス解析）は決まった形だけ（タグ
 eq((GA.html.match(/<script[^>]*src="[^"]+"/g) || []).every(t => !/https?:/.test(t)), true, 'GA以外の外部スクリプトなし');
 const csp = (GA.html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1] || '';
 eq(/default-src 'none'/.test(csp) && /connect-src 'none'/.test(csp) && /form-action 'none'/.test(csp), true, 'CSP：外部通信なし');
-eq((GA.html.match(/https?:\/\/[^"'\s)]+/g) || []).filter(u => !/^https:\/\/fonts\.(googleapis|gstatic)\.com/.test(u) && u !== 'https://line.me/R/ti/p/@736dykzx'), [], '外部URLは Google Fonts と公式LINEだけ');
+eq((GA.html.match(/https?:\/\/[^"'\s)]+/g) || []).filter(u => !/^https:\/\/fonts\.(googleapis|gstatic)\.com/.test(u) && u !== 'https://line.me/R/ti/p/@736dykzx' && u !== 'https://apps.apple.com/jp/app/id6833108234'), [], '外部URLは Google Fonts と公式LINEだけ');
 eq(/googletagmanager|gtag|ads-inter|a8\.net|adsbygoogle/.test(GA.html + app), false, '広告なし・計測はGAだけ');
 eq(/fetch\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource/.test(app), false, '送信する処理なし');
 eq(/円引き|今だけ|購入|BOOTH|¥\d|\d+円で/.test(html), false, '宣伝の言葉・価格なし');

@@ -45,7 +45,7 @@ if (zp && fs.existsSync(zp)) {
 // リンク：外部はGoogle Fonts・GAだけ、サイト内は存在、製品版は /ig/#studio 経由
 const hrefs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m => m[1]).map(h => h.replace(/[?#].*$/, ''));
 for (const h of hrefs) {
-  if (/^https?:/.test(h)) eq(/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|www\.googletagmanager\.com|tools\.equaglobal\.com\/studio\/kensetsu\/free\/$|line\.me\/R\/ti\/p\/@736dykzx$)/.test(h), true, '外部URLは Fonts・GA・自分のcanonical・公式LINEだけ：' + h);
+  if (/^https?:/.test(h)) eq(/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|www\.googletagmanager\.com|tools\.equaglobal\.com\/studio\/kensetsu\/free\/$|line\.me\/R\/ti\/p\/@736dykzx$|apps\.apple\.com\/jp\/app\/id6833108234$)/.test(h), true, '外部URLは Fonts・GA・自分のcanonical・公式LINEだけ：' + h);
   else {
     const p = h.startsWith('/') ? path.join(ROOT, h) : path.join(__dirname, h);
     eq(fs.existsSync(h.endsWith('/') ? path.join(p, 'index.html') : p), true, 'リンク先が存在：' + h);

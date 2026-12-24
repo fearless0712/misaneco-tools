@@ -10,6 +10,7 @@ code{background:var(--card);border:1px solid var(--line);border-radius:4px;paddi
 pre{max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.6}pre code{border:0;padding:0;background:none;font-size:inherit}
 .ad{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:24px 0;text-align:center}.ad .lbl{display:block;color:var(--mut);font-size:12px;text-align:left}.ad img{max-width:100%;height:auto}
 main p img{display:block;max-width:100%;height:auto;margin:16px auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.app-cta{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 16px;margin:20px 0}.app-cta p{margin:0 0 8px}.app-cta a.ac-btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:10px 16px;border-radius:10px;background:var(--navy);color:var(--bg);font-weight:700;text-decoration:none;max-width:420px}@media print{.app-cta{display:none}}
 .tools{background:var(--card);border:2px solid var(--navy);border-radius:10px;padding:12px 16px;margin:28px 0}.tools b{display:block;margin-bottom:4px}
 .rel{margin:28px 0}.rel b{display:block;margin-bottom:4px}
 .line{background:var(--card);border:2px solid #06c755;border-radius:12px;padding:14px 16px;margin:28px 0}.line p{margin:0 0 10px;font-size:15px}.line small{display:block;color:var(--mut);font-size:12px;margin-top:8px}

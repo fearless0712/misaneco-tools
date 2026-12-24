@@ -167,7 +167,7 @@ eq(/\bAI\b|ＡＩ|人工知能|AIで|AIを/.test(vis + js), false, 'AIの文言�
 eq(/未確認|確認していません|確かめていません/.test(vis), false, '未確認の文言がない');
 eq(/BOOTH|booth\.pm|[0-9,]+円|¥/.test(vis.replace(/<aside class="booth-next"[\s\S]*?<\/aside>/, '').replace(/<aside class="next-cta nc-pack"[\s\S]*?<\/aside>/g, '').replace(/<p class="juta-note">[\s\S]*?<\/p>/, '')), false, '価格・BOOTHの名前がない（BOOTHへの案内ブロック・塗料タブの見積Excelの案内・受託の1行以外）');
 eq((vis.match(/<aside class="booth-next"/g) || []).length, 0, '2026-12-12 BOOTHへの案内ブロックなし');
-eq(/https?:\/\/(?!tools\.equaglobal\.com|schema\.org|www\.googletagmanager\.com|line\.me\/R\/ti\/p\/@736dykzx|excel-temple\.booth\.pm\/items\/[0-9]+\?utm_source=tools)/.test(html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '')), false, '外部URLなし');
+eq(/https?:\/\/(?!tools\.equaglobal\.com|schema\.org|www\.googletagmanager\.com|line\.me\/R\/ti\/p\/@736dykzx|apps\.apple\.com\/jp\/app\/id6833108234|excel-temple\.booth\.pm\/items\/[0-9]+\?utm_source=tools)/.test(html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '')), false, '外部URLなし');
 const ga = require(path.join(__dirname, '..', 'assets', 'ga-test-helper.js')).stripGA(html);
 eq(ga.problems, [], 'GAは決まった形だけ');
 eq((ga.html.match(/<script[^>]*src="([^"]+)"/g) || []).every(s => !/https?:/.test(s)), true, 'GA以外の外部スクリプトなし');

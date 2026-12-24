@@ -293,3 +293,10 @@ td input,td select{padding:5px 6px;font-size:12.5px}
 .promo-line p{flex:1 1 320px;min-width:0}
 .promo a.line{background:#06c755;border-color:#06c755;color:#fff;white-space:normal;text-align:center}
 @media (max-width:760px){ .promo{padding:8px 10px;font-size:12.5px;margin-bottom:10px} .promo a{padding:5px 10px} }
+
+/* 現場スタジオ（iPhoneアプリ）への案内 */
+.app-ask{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border:1px solid var(--acc);border-radius:12px;background:rgba(255,255,255,.04);font-size:13px;line-height:1.6}
+.app-ask p{margin:0;color:var(--dim)}
+.app-ask b{color:var(--text)}
+.app-ask a{flex:none;color:var(--acc2);font-weight:700;text-decoration:none;border:1px solid var(--acc);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.is-demo .app-ask{display:none}
