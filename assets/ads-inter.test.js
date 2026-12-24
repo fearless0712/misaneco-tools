@@ -16,7 +16,7 @@ var js = read('assets/ads-inter.js');
 ok(!/<\/script/i.test(js), 'no </script in js (inlined into demo pages)');
 var ads = {}, re = /^\s*"([a-z0-9-]+)": \{ name: "([^"]+)", tag: "((?:[^"\\]|\\.)*)" \}/gm, m;
 while ((m = re.exec(js))) ads[m[1]] = JSON.parse('"' + m[3] + '"');
-ok(Object.keys(ads).length >= 10, 'ad tags parsed: ' + Object.keys(ads).length);
+ok(Object.keys(ads).length >= 9, 'ad tags parsed: ' + Object.keys(ads).length);
 Object.keys(ads).forEach(function (k) {
   var t = ads[k];
   ok(/^<a href="https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=[^"]+"/.test(t), k + ' link is px.a8.net');
@@ -38,7 +38,7 @@ if (known.length > 100) {
 var pools = {}, pm, pre = /^\s*(accounting|phone|move|mix): \[([^\]]*)\]/gm;
 while ((pm = pre.exec(js))) pools[pm[1]] = pm[2].match(/'([^']+)'/g).map(function (s) { return s.slice(1, -1); });
 ['accounting', 'phone', 'move', 'mix'].forEach(function (p) {
-  ok(pools[p] && pools[p].length >= 2, 'pool ' + p + ' has 2+ ads (page ad can differ from the full-screen ad)');
+  ok(pools[p] && pools[p].length >= (p === 'accounting' ? 1 : 2), 'pool ' + p + ' has ' + (p === 'accounting' ? '1+' : '2+') + ' ads (accounting has only mf-cloud since MF 会計/確定申告/開業届 ended 2026/12/31)');
   (pools[p] || []).forEach(function (k) { ok(!!ads[k], 'pool ' + p + ' → ' + k + ' exists'); });
 });
 ok(pools.accounting.every(function (k) { return /^mf-/.test(k); }), 'accounting pool is money/bookkeeping only');
@@ -73,16 +73,16 @@ ja.push({ f: 'blog/index.html', pool: 'mix', pageAd: false, up: '../' });
  ['iphone/sell-check', 'phone'], ['iphone/model-check', 'phone'], ['iphone/charge-check', 'phone']]
   .forEach(function (x) { ja.push({ f: x[0] + '/index.html', pool: x[1], pageAd: true, up: '../../' }); });
 ja.push({ f: 'move/index.html', pool: 'move', pageAd: true, up: '../' });
-ja.push({ f: 'hozon/index.html', pool: 'accounting', pageAd: false, up: '../', staticAd: true });
+ja.push({ f: 'hozon/index.html', pool: 'accounting', pageAd: false, up: '../' });
 ja.push({ f: 'kouki/index.html', pool: 'accounting', pageAd: true, up: '../' });
 ja.push({ f: 'shaken/index.html', pool: 'accounting', pageAd: true, up: '../' });
 ja.push({ f: 'shiharai/index.html', pool: 'accounting', pageAd: true, up: '../' });
 ja.push({ f: 'kinri/index.html', pool: 'accounting', pageAd: true, up: '../' });
 ja.push({ f: 'suryo/index.html', pool: 'accounting', pageAd: true, noInter: true, up: '../' });
-ja.push({ f: 'riekiritsu/index.html', pool: 'accounting', pageAd: false, up: '../', staticAd: true });
-ja.push({ f: 'anbun/index.html', pool: 'accounting', pageAd: false, up: '../', staticAd: true });
+ja.push({ f: 'riekiritsu/index.html', pool: 'accounting', pageAd: false, up: '../' });
+ja.push({ f: 'anbun/index.html', pool: 'accounting', pageAd: false, up: '../' });
 fs.readdirSync(SITE).filter(function (f) { return /^[A-Z][A-Za-z0-9]+\.html$/.test(f); })
-  .forEach(function (f) { ja.push({ f: f, pool: 'accounting', pageAd: false, inline: true, staticAd: true }); });
+  .forEach(function (f) { ja.push({ f: f, pool: 'accounting', pageAd: false, inline: true }); });
 en.push('blog/en/index.html', 'dx-en/index.html', 'records/index.html', 'jobcost/index.html', 'workdays/index.html', 'freelance-rate/index.html', 'due-date/index.html', 'position-size/index.html', 'drawdown-recovery/index.html');
 
 ja.forEach(function (p) {

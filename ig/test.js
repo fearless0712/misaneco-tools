@@ -22,17 +22,12 @@ const APPS = [
 // ---- 基本 ----
 eq(/<meta name="robots" content="noindex,nofollow">/.test(html), true, 'noindex');
 eq(/googlesyndication|adsbygoogle|ads-inter/.test(html), false, '全画面広告・AdSenseなし');
-// 11/25 将さん『アフィリエイトもやっていいよ』：A8のテキストリンクを PR の欄に1か所だけ。画像・表示計測（0.gif）は読まない＝新しい通信先を足さない
+// 12/24 マネーフォワード クラウド会計の掲載終了により、PRの欄とA8のリンクは外した。A8の画像・表示計測も読まない
 const a8 = [...html.matchAll(/https?:\/\/[^"\s]*a8\.net[^"\s]*/g)].map(m => m[0]);
-eq(a8, ['https://px.a8.net/svt/ejp?a8mat=4BEK9L+5CX82+4JGQ+60WN6'], 'A8はマネーフォワード クラウド会計のテキストリンク1つだけ');
+eq(a8, [], 'A8のリンクは載せていない（掲載終了）');
 eq(/<img[^>]+a8\.net/.test(html), false, 'A8の画像・表示計測は読まない');
-const prBox = (html.match(/<aside class="pr-box" aria-label="広告・PR">[\s\S]*?<\/aside>/) || [''])[0];
-eq(prBox.includes('<span class="pr-tag">PR</span>') && prBox.includes('広告（アフィリエイトリンク）'), true, 'PRの表示と広告である旨');
-eq(prBox.includes('rel="nofollow sponsored noopener"') && prBox.includes('target="_blank"'), true, 'A8のリンクは sponsored・新しいタブ');
-eq(html.indexOf('class="pr-box"') > html.indexOf('id="line"'), true, 'PRの欄は入口・スタジオ・相談より下');
+eq(html.includes('class="pr-box"'), false, 'PRの欄は出さない（広告がないので）');
 eq(/img-src[^;]*a8\.net/.test(html), false, 'CSPにA8の画像は足していない');
-// テキストは承認済みのA8タグ（blog/private/a8_tags_dx_20261019.json）と同じ
-try { const tags = require('../../../blog/private/a8_tags_dx_20261019.json'); const t = tags.s00000021185001.text; eq(t.includes('a8mat=4BEK9L+5CX82+4JGQ+60WN6') && prBox.includes('>' + (t.match(/>([^<]+)<\/a>/) || [])[1] + '</a>'), true, 'A8のテキストリンクは承認済みタグと同じ文言'); } catch (e) { /* 控えのファイルがない環境では省略 */ }
 // 10/25 将さん：アクセス解析（GA）は入れる。スクリプトはGAの2つだけ
 const scripts = [...html.matchAll(/<script[^>]*src="([^"]+)"/gi)].map(m => m[1]);
 eq(scripts.slice(0, 2), ['https://www.googletagmanager.com/gtag/js?id=G-EWJXRJY9M6', '../assets/ga.js?v=202610210745'], 'スクリプトはアクセス解析（GA）の2つ');
@@ -77,7 +72,7 @@ for (const h of hrefs) {
     eq(fs.existsSync(f), true, 'リンク先が存在：' + h);
   }
 }
-eq(ext, 2, '外部リンクの数（公式LINE1、A8のPR1）');
+eq(ext, 1, '外部リンクの数（公式LINE1）');
 // 11/7 スマホの人の次の手：買えることの1行・自分に送る・計算のリールの入口・LINEの案内
 eq(/スマホで買って/.test(html), false, '2026-12-12 購入の1行なし');
 eq(/<aside class="mobile-note" id="mobileNote" hidden[^>]*><button type="button" class="mn-btn" id="sendToSelf" data-ig="send_to_self" data-share-title="[^"]+">パソコンで開くために、このページを自分に送る<\/button><p class="mn-msg" id="mobileMsg"/.test(html), true, '自分に送る（スマホだけ出す部品）');

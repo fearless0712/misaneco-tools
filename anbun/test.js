@@ -94,7 +94,7 @@ ok(html.includes('<title>家事按分 計算ツール｜家賃・電気・通信
 ok(html.includes('<link rel="canonical" href="https://tools.equaglobal.com/anbun/">'), 'canonical');
 ok(html.includes('property="og:title"') && html.includes('property="og:url" content="https://tools.equaglobal.com/anbun/"'), 'OGP');
 const ld = JSON.parse(/<script type="application\/ld\+json">([^<]*)<\/script>/.exec(html)[1]); eq(ld['@type'], 'WebApplication', 'JSON-LD'); eq(ld.url, 'https://tools.equaglobal.com/anbun/', 'JSON-LD url');
-ok(html.includes('広告・PR'), 'ad label'); ok(/<a href="https:\/\/px\.a8\.net\/[^"]+" rel="nofollow sponsored noopener" target="_blank">/.test(html), 'static A8 ad');
+ok(!html.includes('広告・PR'), 'no static ad box (MF ended 2026/12/31)'); ok(!/<a href="https:\/\/px\.a8\.net\//.test(html), 'no static A8 link');
 ok(/<script src="\.\.\/assets\/ads-inter\.js\?v=\d+" data-pool="accounting" data-page-ad="0" defer><\/script>/.test(html), 'full-screen ad script');
 ok(/class="line-box"[^]*<\/aside>\n<\/main>/.test(html), 'LINE box right before </main>');
 ok(!/booth\.pm|Excelで管理したい方へ（有料）/.test(html), 'BOOTH paid link removed (made private 11/17; this page is the free tool)');

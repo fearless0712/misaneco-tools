@@ -122,7 +122,6 @@ textarea{border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:b
   <p class="note">名簿やユーザー一覧は、このパソコンのブラウザの中だけで読みます。外部への送信はしません（通信できない設定で作っています）。<br>MisaNeco Works｜公開前に動作をテストしています。オープンソースのライブラリ SheetJS を含んでいます。</p>
 </section>
 </main>
-<aside class="noprint" aria-label="広告・PR" style="margin:0 20px 20px;padding:12px 16px;background:#fff;border:1px solid #d6dde8;border-radius:8px;text-align:center;font-size:12px;color:#5d6878"><div style="margin-bottom:6px">広告・PR（アフィリエイトリンクを含みます）</div><a href="https://px.a8.net/svt/ejp?a8mat=4BEK9L+5CX82+4JGQ+5ZEMP" rel="nofollow sponsored noopener" target="_blank"><img width="300" height="250" alt="マネーフォワード クラウド会計" src="https://www26.a8.net/svt/bgt?aid=261019929009&amp;wid=001&amp;eno=01&amp;mid=s00000021185001005000&amp;mc=1" loading="lazy" style="max-width:100%;height:auto;border:0"></a><img width="1" height="1" alt="" src="https://www17.a8.net/0.gif?a8mat=4BEK9L+5CX82+4JGQ+5ZEMP" style="border:0"></aside>
 <style>/* 全画面広告とページ下の広告（assets/ads-inter.js）。dx/css/app.css の広告と同じ見た目 */
 .mnad-inter, .mnad-page { --mnad-card: #ffffff; --mnad-ink: #1d2433; --mnad-muted: #5b6b7f; --mnad-line: #dfe3ea; }
 /* ページの背景が暗いとき（ダークモード）は暗い色に。JSがページの背景色を見て .mnad-dark を付ける */
@@ -167,14 +166,10 @@ textarea{border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:b
 
   /* 広告（A8.net のバナー 300x250。リンク＋表示計測の 1x1 画像をそのまま） */
   var ADS = {
-    "mf-kaikei": { name: "マネーフォワード クラウド会計", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEK9L+5CX82+4JGQ+5ZEMP\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www26.a8.net/svt/bgt?aid=261019929009&wid=001&eno=01&mid=s00000021185001005000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BEK9L+5CX82+4JGQ+5ZEMP\" alt=\"\">" },
-    "mf-kakutei": { name: "マネーフォワード クラウド確定申告", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEK9L+6JSFM+4JGQ+BY641\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www28.a8.net/svt/bgt?aid=261019929011&wid=001&eno=01&mid=s00000021185002007000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BEK9L+6JSFM+4JGQ+BY641\" alt=\"\">" },
     "mf-cloud": { name: "マネーフォワード クラウド", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEK9L+ZQ12Q+3SPO+C8MHDT\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www22.a8.net/svt/bgt?aid=261019929060&wid=001&eno=01&mid=s00000017718074008000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www10.a8.net/0.gif?a8mat=4BEK9L+ZQ12Q+3SPO+C8MHDT\" alt=\"\">" },
-    "mf-kaigyo": { name: "マネーフォワード クラウド開業届", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEK9L+8C38Y+4JGQ+1NL281\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www22.a8.net/svt/bgt?aid=261019929014&wid=001&eno=01&mid=s00000021185010008000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www13.a8.net/0.gif?a8mat=4BEK9L+8C38Y+4JGQ+1NL281\" alt=\"\">" },
     "libmo": { name: "LIBMO", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEK9B+EDZ52Q+3UM0+609HT\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www28.a8.net/svt/bgt?aid=261019919870&wid=001&eno=01&mid=s00000017964001009000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www19.a8.net/0.gif?a8mat=4BEK9B+EDZ52Q+3UM0+609HT\" alt=\"\">" },
     "dtisim": { name: "DTI SIM", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEK9B+EC6U9E+1QFI+2Z7IWH\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www27.a8.net/svt/bgt?aid=261019919867&wid=001&eno=01&mid=s00000008091018007000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www11.a8.net/0.gif?a8mat=4BEK9B+EC6U9E+1QFI+2Z7IWH\" alt=\"\">" },
     "ahamo-hikari": { name: "ahamo光", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEK9C+10WWAA+3SPO+CKIQ1T\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www23.a8.net/svt/bgt?aid=261019920062&wid=001&eno=01&mid=s00000017718076006000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www16.a8.net/0.gif?a8mat=4BEK9C+10WWAA+3SPO+CKIQ1T\" alt=\"\">" },
-    "softbank-hikari": { name: "SoftBank 光", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEK9C+123RHU+348K+1BNYOX\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www27.a8.net/svt/bgt?aid=261019920064&wid=001&eno=01&mid=s00000014546008006000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www10.a8.net/0.gif?a8mat=4BEK9C+123RHU+348K+1BNYOX\" alt=\"\">" },
     "linxas": { name: "LINXAS（スマホ買取）", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEJHI+APSWS2+5V1I+BXYE9\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www20.a8.net/svt/bgt?aid=261018918648&wid=001&eno=01&mid=s00000027351002006000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BEJHI+APSWS2+5V1I+BXYE9\" alt=\"\">" },
     "hamee": { name: "Hamee（iPhoneケース・充電器）", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEJHI+AO0LYQ+XTI+7PCKH\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www23.a8.net/svt/bgt?aid=261018918645&wid=001&eno=01&mid=s00000004383001294000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BEJHI+AO0LYQ+XTI+7PCKH\" alt=\"\">" },
     "coverary": { name: "COVERARY（本革スマホケース）", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEJHI+AOM1KI+5V8G+5ZMCH\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www24.a8.net/svt/bgt?aid=261018918646&wid=001&eno=01&mid=s00000027376001006000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www10.a8.net/0.gif?a8mat=4BEJHI+AOM1KI+5V8G+5ZMCH\" alt=\"\">" },
@@ -183,10 +178,10 @@ textarea{border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:b
   };
   /* ページの内容 → 出す広告の組み合わせ */
   var POOLS = {
-    accounting: ['mf-kaikei', 'mf-kakutei', 'mf-cloud', 'mf-kaigyo'],
-    phone: ['libmo', 'dtisim', 'ahamo-hikari', 'softbank-hikari', 'linxas', 'hamee', 'coverary'],
-    move: ['porta', 'denki-support', 'ahamo-hikari', 'softbank-hikari', 'libmo', 'dtisim', 'linxas'],
-    mix: ['mf-kaikei', 'mf-kakutei', 'mf-kaigyo', 'libmo', 'ahamo-hikari', 'linxas', 'porta']
+    accounting: ['mf-cloud'],
+    phone: ['libmo', 'dtisim', 'ahamo-hikari', 'linxas', 'hamee', 'coverary'],
+    move: ['porta', 'denki-support', 'ahamo-hikari', 'libmo', 'dtisim', 'linxas'],
+    mix: ['mf-cloud', 'libmo', 'ahamo-hikari', 'linxas', 'porta']
   };
   var LABEL = '広告・PR';
   var DISC = 'このページには広告（アフィリエイトリンク）を含みます。';
