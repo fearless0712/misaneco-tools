@@ -16,7 +16,7 @@ var js = read('assets/ads-inter.js');
 ok(!/<\/script/i.test(js), 'no </script in js (inlined into demo pages)');
 var ads = {}, re = /^\s*"([a-z0-9-]+)": \{ name: "([^"]+)", tag: "((?:[^"\\]|\\.)*)" \}/gm, m;
 while ((m = re.exec(js))) ads[m[1]] = JSON.parse('"' + m[3] + '"');
-ok(Object.keys(ads).length >= 9, 'ad tags parsed: ' + Object.keys(ads).length);
+ok(Object.keys(ads).length >= 8, 'ad tags parsed: ' + Object.keys(ads).length);
 Object.keys(ads).forEach(function (k) {
   var t = ads[k];
   ok(/^<a href="https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=[^"]+"/.test(t), k + ' link is px.a8.net');

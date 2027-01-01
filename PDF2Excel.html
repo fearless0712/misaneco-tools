@@ -164,7 +164,6 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:0 20px 20px}
   /* 広告（A8.net のバナー 300x250。リンク＋表示計測の 1x1 画像をそのまま） */
   var ADS = {
     "mf-cloud": { name: "マネーフォワード クラウド", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEK9L+ZQ12Q+3SPO+C8MHDT\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www22.a8.net/svt/bgt?aid=261019929060&wid=001&eno=01&mid=s00000017718074008000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www10.a8.net/0.gif?a8mat=4BEK9L+ZQ12Q+3SPO+C8MHDT\" alt=\"\">" },
-    "libmo": { name: "LIBMO", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEK9B+EDZ52Q+3UM0+609HT\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www28.a8.net/svt/bgt?aid=261019919870&wid=001&eno=01&mid=s00000017964001009000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www19.a8.net/0.gif?a8mat=4BEK9B+EDZ52Q+3UM0+609HT\" alt=\"\">" },
     "dtisim": { name: "DTI SIM", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEK9B+EC6U9E+1QFI+2Z7IWH\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www27.a8.net/svt/bgt?aid=261019919867&wid=001&eno=01&mid=s00000008091018007000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www11.a8.net/0.gif?a8mat=4BEK9B+EC6U9E+1QFI+2Z7IWH\" alt=\"\">" },
     "ahamo-hikari": { name: "ahamo光", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEK9C+10WWAA+3SPO+CKIQ1T\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www23.a8.net/svt/bgt?aid=261019920062&wid=001&eno=01&mid=s00000017718076006000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www16.a8.net/0.gif?a8mat=4BEK9C+10WWAA+3SPO+CKIQ1T\" alt=\"\">" },
     "linxas": { name: "LINXAS（スマホ買取）", tag: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BEJHI+APSWS2+5V1I+BXYE9\" rel=\"nofollow\"><img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www20.a8.net/svt/bgt?aid=261018918648&wid=001&eno=01&mid=s00000027351002006000&mc=1\"></a><img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BEJHI+APSWS2+5V1I+BXYE9\" alt=\"\">" },
@@ -176,9 +175,9 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:0 20px 20px}
   /* ページの内容 → 出す広告の組み合わせ */
   var POOLS = {
     accounting: ['mf-cloud'],
-    phone: ['libmo', 'dtisim', 'ahamo-hikari', 'linxas', 'hamee', 'coverary'],
-    move: ['porta', 'denki-support', 'ahamo-hikari', 'libmo', 'dtisim', 'linxas'],
-    mix: ['mf-cloud', 'libmo', 'ahamo-hikari', 'linxas', 'porta']
+    phone: ['dtisim', 'ahamo-hikari', 'linxas', 'hamee', 'coverary'],
+    move: ['porta', 'denki-support', 'ahamo-hikari', 'dtisim', 'linxas'],
+    mix: ['mf-cloud', 'ahamo-hikari', 'linxas', 'porta']
   };
   var LABEL = '広告・PR';
   var DISC = 'このページには広告（アフィリエイトリンク）を含みます。';
